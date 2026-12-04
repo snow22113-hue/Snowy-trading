@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}.soc{margin:0 0 12px;padding:14px}.soc summary{cursor:pointer;font-weight:900;color:var(--ice)}.soc h3{text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ice);display:block;margin:12px auto}
+.avatar.mini{width:36px;height:36px;margin:0;border-width:2px}
+label.pick{display:inline-block;margin:8px 0}.sr{position:absolute;width:1px;height:1px;opacity:0}label.pick:focus-within{outline:3px solid var(--ice)}
+.prices li{flex-wrap:wrap}
+.prices li p{flex-basis:100%;margin:0;color:var(--mute);font-weight:400;font-size:.95rem;line-height:1.8;text-align:start}
+.acc{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);font:600 1.1rem Cairo,sans-serif;cursor:pointer}
+.acc:hover{border-color:var(--ice)}
+.acc.add{justify-content:center;border-style:dashed;color:var(--ice)}
+input[readonly]{opacity:.7}
+.choose{flex-basis:100%;display:block;text-align:center;padding:10px;border-radius:12px;background:var(--wa);color:var(--wafg);font-weight:900;text-decoration:none}
+.banner{margin:0 0 10px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--ice);text-align:center;font-weight:600;overflow-wrap:anywhere}
+.tip{margin:0 0 16px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;text-align:center}.tip b{color:var(--ice)}.tip p{margin:4px 0 0}
+.pre{white-space:pre-line;overflow-wrap:anywhere;text-align:center}
+.post2{display:grid;gap:4px;text-align:start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}.post2 b{color:var(--ice)}
+textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 1rem Cairo,sans-serif}
+#cats .panel.soc{margin-top:16px;text-align:center}
+.sw button.mb{width:auto;height:auto;border-radius:10px;border:1px solid var(--line)}
+#arena{position:relative;height:300px;margin:10px 0;border:2px dashed var(--line);border-radius:16px;background:var(--bg);overflow:hidden;touch-action:manipulation}
+#target{position:absolute;width:52px;height:52px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle,#fff 0 18%,var(--acc) 20% 100%);cursor:crosshair;padding:0}
+#cps{width:100%;height:160px;border-radius:16px;border:2px solid var(--ice);background:var(--bg);color:var(--fg);font:900 1.6rem Cairo,sans-serif;cursor:pointer;touch-action:manipulation;user-select:none}
+.score{color:var(--ice);font-weight:900;min-height:1.6em}
+#controlpage .panel{text-align:center}
+#modspage .panel{text-align:center}
+.modb[aria-pressed="true"]{border-style:solid;border-color:var(--ice);background:var(--card)}
+.get{color:var(--ice);font-weight:900}
+#noob{font-size:1.5rem;font-weight:900;color:var(--foe)}
+.bar5{display:flex;gap:6px;direction:ltr}
+.slot{flex:1;min-width:0;min-height:64px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font:900 1.1rem Cairo,sans-serif;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:auto;direction:ltr}.grid9 .slot{min-height:80px;font-size:2rem}
+.want{font-size:1.6rem;font-weight:900;margin:8px 0}
+#wkey,#whit{touch-action:manipulation;user-select:none;min-height:80px;margin:0}
+</style>
+<title>Snowy التدريب</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap">
+<style>
+/* layout: centered column, grid of mode slabs; each mode is its own hash view */
+:root{--foe:#ff8a8a;--bg:#12081f;--card:#1f1135;--fg:#f4ecff;--mute:#bfa9dd;--ice:#c084fc;--line:#46286f;--wa:#2fd17c;--wafg:#04210f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif;font-size:16px;line-height:1.6}
+.loader{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;direction:rtl;background:var(--bg);color:var(--ice);font-weight:900;font-size:clamp(1.6rem,7vw,2.6rem);text-align:center;padding-inline:16px;animation:hide .5s ease 2.5s forwards}
+.loader p{margin:0}
+.loader i{width:180px;height:8px;margin-top:20px;border-radius:4px;background:linear-gradient(var(--ice),var(--ice)) right/0 100% no-repeat var(--line);animation:fill 2.4s linear forwards}
+@keyframes fill{to{background-size:100% 100%}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+main{direction:rtl;max-width:760px;margin:0 auto;padding-block:32px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-weight:900;font-size:clamp(2.2rem,9vw,3.6rem);margin:0;line-height:1.25;text-align:center}
+h1 span{color:var(--ice)}
+.sub{text-align:center;color:var(--mute);margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mode{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:6px;padding:16px 12px;text-align:center}
+.mode:hover{border-color:var(--ice);transform:translateY(-2px)}
+.mode b{display:block;font-size:1.15rem;color:var(--ice)}
+.mode small{color:var(--mute)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.back{color:var(--ice);font-weight:600;text-decoration:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:28px 18px;margin-top:20px;text-align:center}
+.panel h2{margin:0;font-size:2rem;color:var(--ice)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 12px}
+.num{display:block;flex:1 1 160px;box-sizing:border-box;padding:16px;border:0;border-radius:8px;background:var(--wa);color:var(--wafg);font:900 1.7rem Cairo,sans-serif;text-decoration:none;cursor:pointer}
+.call{background:var(--bg);color:var(--ice);border:2px solid var(--ice)}
+.num bdi{direction:ltr;unicode-bidi:isolate}
+.copy{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:6px 18px;font:600 .95rem Cairo,sans-serif;cursor:pointer}
+.note{color:var(--mute);min-height:1.6em;margin:10px 0 0}
+h3{margin:18px 0 8px;font-size:1.25rem}
+dl{margin:0 0 22px;display:grid;gap:10px}
+dl div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+dt{font-weight:900;color:var(--ice)}
+dd{margin:0}
+dl svg{image-rendering:pixelated;display:block;width:100%;max-width:420px;height:auto;margin:10px auto 0;background:var(--card);border-radius:8px}
+h3.cta{text-align:center;color:var(--ice);font-size:1.4rem;margin:26px 0 0}
+.warn{margin:14px 0 0;padding:12px;border:2px dashed var(--ice);border-radius:8px;font-weight:600}
+
+body{background:radial-gradient(circle at 50% -10%,#4c1d95 0,var(--bg) 60%) fixed,var(--bg);min-height:100vh}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+h1{letter-spacing:.02em;text-shadow:0 0 24px #a855f7}
+.mode{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#32195a,var(--card));padding:22px 12px;transition:transform .2s,box-shadow .2s}
+.mode:hover{transform:translateY(-4px);box-shadow:0 8px 28px #a855f766}
+.panel{border:1px solid var(--line);border-radius:24px;box-shadow:0 0 40px #7c3aed44}
+dl div{border-radius:16px}
+.loader{background:radial-gradient(circle,#3b1670,var(--bg) 70%)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 1rem Cairo,sans-serif}
+input:focus-visible{outline:3px solid var(--ice)}
+button.num{font-size:1.2rem}
+button:disabled{opacity:.5;cursor:default}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.bar span{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.eye{margin-top:10px}
+
+:root{--acc:#a855f7}
+:root{--ice:color-mix(in srgb,var(--acc) 65%,#fff);--bg:color-mix(in srgb,var(--acc) 10%,#07050c);--card:color-mix(in srgb,var(--acc) 18%,#0d0a14);--line:color-mix(in srgb,var(--acc) 40%,#171221)}
+body{background:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--acc) 50%,#000) 0,var(--bg) 60%) fixed,var(--bg)}
+h1{text-shadow:0 0 24px var(--acc)}
+.mode{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 30%,var(--card)),var(--card))}
+.mode:hover{box-shadow:0 8px 28px color-mix(in srgb,var(--acc) 40%,transparent)}
+.panel{box-shadow:0 0 40px color-mix(in srgb,var(--acc) 28%,transparent)}
+.loader{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 40%,#000),var(--bg) 70%)}
+label,h3,dl{text-align:start}
+.set{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));direction:rtl}
+#menu{margin-top:10px;padding:4px 16px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 1rem Cairo,sans-serif}
+input[type=color]{height:48px;padding:4px;cursor:pointer}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+.prices{margin-top:20px}
+.prices h3{text-align:center}
+.prices ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.prices li{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-weight:600}
+.prices li b{color:var(--ice);font-weight:900}
+.mode.soon{opacity:.6;border-style:dashed}
+.mode.soon:hover{transform:none;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="loader" role="status">
+  <p>الحمد لله</p>
+  <p>أستغفر الله</p>
+  <p>﴿ إن الله مع الصابرين ﴾</p>
+  <i aria-hidden="true"></i>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="set">
+  <button class="copy" id="gear" type="button" aria-expanded="false">⚙ الإعدادات</button>
+  <div id="menu" hidden>
+    <label for="lang">اللغة</label>
+    <select id="lang"><option value="ar">العربية</option><option value="en">English</option></select>
+    <label for="color">اللون</label>
+    <input id="color" type="color" value="#a855f7">
+    <div class="sw" id="sw"></div>
+    <label>الشكل</label><div class="sw"><button class="copy mb" id="snowmode" type="button">❄️ وضع الثلج</button><button class="copy mb" id="nightmode" type="button">🌙 وضع الليل</button><button class="copy mb" id="fxbtn" type="button">إيقاف / تشغيل الجزيئات</button></div>
+  </div>
+</div>
+<main id="auth">
+  <h1><span>Snowy</span> التدريب</h1>
+  <p class="sub">سجّل الدخول للمتابعة</p>
+  <div class="panel">
+    <div id="picker" hidden><h3>اختر حسابك</h3><div id="acclist"></div><button class="acc add" id="addacc" type="button">➕ إضافة حساب</button></div>
+    <div id="fields">
+    <button class="copy" id="allacc" type="button" hidden>→ كل الحسابات</button>
+    <label for="user">الاسم</label>
+    <input id="user" autocomplete="username" maxlength="24">
+    <label for="pass">كلمة السر</label>
+    <input id="pass" type="password" autocomplete="current-password" maxlength="64">
+    <button class="copy eye" id="eye" type="button">إظهار كلمة السر</button>
+    <div class="row">
+      <button class="num" id="login" type="button">دخول / تسجيل جديد</button>
+    </div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <p class="note">لحساب جديد: كلمة السر 8 خانات على الأقل، فيها حروف وأرقام. الحساب محفوظ على هذا الجهاز فقط، فلا تستعمل كلمة سر حساباتك المهمة.</p>
+    </div>
+  </div>
+</main>
+<main id="site" hidden>
+  <div class="bar"><span id="who"></span><button class="copy" id="logout" type="button">تسجيل الخروج</button></div>
+  <details class="panel soc" id="myprof"><summary>ملفي</summary>
+    <img class="avatar" id="pic" alt="صورة الملف"><h3 id="pname"></h3><p id="pid"></p>
+    <label class="copy pick" for="picfile">تغيير الصورة</label><input class="sr" id="picfile" type="file" accept="image/*">
+    <p class="note" id="pmsg" aria-live="polite"></p></details>
+  <section id="cats">
+    <h1><span>Snowy</span> التدريب</h1>
+    <p class="sub">ماذا تريد أن تتعلم؟</p>
+    <p class="banner" id="ann" hidden></p><p class="banner" id="stat" hidden></p><p class="banner" id="seats" hidden><span>الأماكن المتبقية هذا الأسبوع:</span> <b id="seatn"></b></p>
+    <div class="tip"><b>💡 نصيحة اليوم</b><p id="tip"></p></div>
+    <div class="grid" id="catgrid"></div>
+    <div class="prices"><h3>أسعار التدريب</h3><ul><li><span>التدريب المكثف</span><b><bdi>300 دج</bdi></b><p>باقة متكاملة من جميع النواحي: أعلّمك كيف تقوم بالمهارات، مع الفيديوهات اللازمة لتدريبك بشكل قوي، وأعلّمك داخل اللعبة حتى تحترف مهما كنت نوب. تشمل 5 أطوار.</p><a class="choose" target="_blank" rel="noopener" data-pack="التدريب المكثف" data-price="300" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D9%83%D8%AB%D9%81%20%28300%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li><li><span>تدريب متوسط</span><b><bdi>200 دج</bdi></b><p>أشرح لك المهارات بالكلام وأنت تنفذها، مع فيديوهات إضافية. مناسبة إذا كانت لديك بعض الخبرة. تختار طورين.</p><a class="choose" target="_blank" rel="noopener" data-pack="تدريب متوسط" data-price="200" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%AA%D9%88%D8%B3%D8%B7%20%28200%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li><li><span>تدريب عادي</span><b><bdi>100 دج</bdi></b><p>أدربك وأعلّمك مهارات PvP في قتال 1v1. تختار طوراً واحداً.</p><a class="choose" target="_blank" rel="noopener" data-pack="تدريب عادي" data-price="100" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%B9%D8%A7%D8%AF%D9%8A%20%28100%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li></ul></div>
+<div class="prices pay"><h3>طرق الدفع</h3><ul><li><span>شحن رصيد موبيليس</span><b><bdi>Mobilis</bdi></b></li><li><span>شحن رصيد جازي</span><b><bdi>Djezzy</bdi></b></li><li><span>بريدي موب</span><b><bdi>BaridiMob</bdi></b></li></ul><p class="note">تواصل معنا على الواتساب لتأكيد رقم الدفع قبل الإرسال.</p></div>
+  <div class="panel soc"><h3>حسابي في Discord</h3><p><bdi id="disc">snowcraftvx</bdi></p><button class="copy" id="dcopy" type="button">نسخ اسم Discord</button><p class="note" id="dmsg" aria-live="polite"></p></div>
+    <details class="panel soc" id="siteadmin" hidden><summary>👑 إدارة الموقع</summary>
+      <label for="f-ann">الإعلان</label><input id="f-ann" maxlength="200">
+      <label for="f-stat">حالة المدرب</label><select id="f-stat"><option value="">لا تظهر</option><option value="on">متاح</option><option value="off">مشغول</option></select>
+      <label for="f-seats">الأماكن المتبقية</label><input id="f-seats" type="number" min="0" max="999">
+      <label for="f-plan">جدول الأسبوع</label><textarea id="f-plan" rows="4" maxlength="800"></textarea>
+      <label for="f-cup">تفاصيل البطولة ونتائجها</label><textarea id="f-cup" rows="4" maxlength="800"></textarea>
+      <label for="f-star">⭐ متدرب الأسبوع</label><input id="f-star" maxlength="80">
+      <label for="f-tip">نصيحة خاصة (اختياري)</label><input id="f-tip" maxlength="200">
+      <button class="copy" id="f-save" type="button" disabled>حفظ ونشر</button><p class="note" id="f-msg" aria-live="polite"></p>
+      <h3>واجب لمتدرب</h3><label for="h-id">ID المتدرب</label><input id="h-id" maxlength="20" dir="ltr" placeholder="SN-"><label for="h-text">الواجب</label><input id="h-text" maxlength="300">
+      <button class="copy" id="h-save" type="button">حفظ الواجب</button><p class="note" id="h-msg" aria-live="polite"></p></details>
+  </section>
+  <section id="controlpage" hidden><a class="back" href="#">→ رجوع إلى الأقسام</a>
+    <div class="panel soc"><h3>🎯 تمرين التصويب</h3><p>اضغط على الأهداف بأسرع ما يمكن خلال 20 ثانية.</p>
+      <p class="score" id="ascore" aria-live="polite"></p><div id="arena"><button type="button" id="target" aria-label="الهدف" hidden></button></div>
+      <button class="copy" id="astart" type="button">ابدأ التصويب</button></div>
+    <div class="panel soc"><h3>🖱️ سرعة النقر CPS</h3><p>اضغط على المربع بأسرع ما يمكن خلال 5 ثوانٍ.</p>
+      <button type="button" id="cps">اضغط هنا للبدء</button><p class="score" id="cscore" aria-live="polite"></p></div>
+    <div class="panel soc"><h3>⚔️ تمرين W-Tap</h3><p>اضغط «ضربة» ثم «W» ثم «ضربة»، بإيقاع ضربة كل 0.6 ثانية تقريباً. في الحاسوب: المسافة للضربة، وزر W.</p>
+      <div class="row"><button type="button" class="num call" id="wkey">W</button><button type="button" class="num" id="whit">ضربة</button></div><p class="score" id="wscore" aria-live="polite"></p></div>
+    <div class="panel soc"><h3>🎒 تبديل الأدوات</h3><p>اضغط رقم خانة الأداة المطلوبة بأسرع ما يمكن (10 جولات). في الحاسوب: الأرقام 1 إلى 5.</p>
+      <p class="want" id="want">—</p><div class="bar5"><button type="button" class="slot sw-key" data-n="1">1<small>⚔️</small></button><button type="button" class="slot sw-key" data-n="2">2<small>🪓</small></button><button type="button" class="slot sw-key" data-n="3">3<small>🏹</small></button><button type="button" class="slot sw-key" data-n="4">4<small>🪣</small></button><button type="button" class="slot sw-key" data-n="5">5<small>🍎</small></button></div><p class="score" id="sscore" aria-live="polite"></p><button type="button" class="copy" id="sstart">ابدأ</button></div>
+    <div class="panel soc"><h3>🗿 تمرين الطوطم</h3><p>عندما يظهر الطوطم اضغط عليه بأسرع ما يمكن (5 جولات).</p>
+      <div class="grid9"><button type="button" class="slot tcell" data-n="0" aria-label="خانة"></button><button type="button" class="slot tcell" data-n="1" aria-label="خانة"></button><button type="button" class="slot tcell" data-n="2" aria-label="خانة"></button><button type="button" class="slot tcell" data-n="3" aria-label="خانة"></button><button type="button" class="slot tcell" data-n="4" aria-label="خانة"></button><button type="button" class="slot tcell" data-n="5" aria-label="خانة"></button><button type="button" class="slot tcell" data-n="6" aria-label="خانة"></button><button type="button" class="slot tcell" data-n="7" aria-label="خانة"></button><button type="button" class="slot tcell" data-n="8" aria-label="خانة"></button></div><p class="score" id="tscore" aria-live="polite"></p><button type="button" class="copy" id="tstart">ابدأ</button></div>
+    <div class="panel soc"><h3>💡 لتحكم أفضل</h3><div class="post2"><span>ثبّت حساسية الفأرة ولا تغيّرها كل يوم.</span></div><div class="post2"><span>ضع الأزرار المهمة قريبة من أصابعك.</span></div><div class="post2"><span>تدرب 10 دقائق يومياً، فهذا أنفع من ساعات متباعدة.</span></div><div class="post2"><span>أرح يدك إذا شعرت بألم.</span></div></div></section>
+  <section id="modspage" hidden><a class="back" href="#">→ رجوع إلى الأقسام</a>
+    <div class="panel soc"><h3>عمّ تبحث؟</h3><button type="button" class="acc add modb" data-m="fps" aria-pressed="false">⚡ FPS</button><button type="button" class="acc add modb" data-m="beauty" aria-pressed="false">🌄 الجمالية</button><button type="button" class="acc add modb" data-m="power" aria-pressed="false">💪 القوة</button><button type="button" class="acc add modb" data-m="hack" aria-pressed="false">☠️ Hack</button><p class="note">المودات لإصدار Java. ثبّت Fabric Loader و Fabric API أولاً، واختر ملفاً يطابق إصدار لعبتك. حمّل من المواقع الرسمية فقط، واقرأ قوانين السيرفر قبل استعمال أي مود.</p></div>
+    <div class="panel soc modg" id="mod-fps" hidden><h3>⚡ FPS</h3><div class="post2"><b><bdi>Sodium</bdi></b><span>يرفع عدد الإطارات بشكل كبير</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Sodium">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Lithium</bdi></b><span>يحسّن أداء منطق اللعبة</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Lithium">تحميل من Modrinth</a></div><div class="post2"><b><bdi>FerriteCore</bdi></b><span>يقلل استهلاك الذاكرة</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=FerriteCore">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Entity Culling</bdi></b><span>لا يرسم ما لا تراه</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Entity%20Culling">تحميل من Modrinth</a></div><div class="post2"><b><bdi>ImmediatelyFast</bdi></b><span>يسرّع رسم الواجهة والعناصر</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=ImmediatelyFast">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Dynamic FPS</bdi></b><span>يخفف الاستهلاك عندما تكون خارج اللعبة</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Dynamic%20FPS">تحميل من Modrinth</a></div></div><div class="panel soc modg" id="mod-beauty" hidden><h3>🌄 الجمالية</h3><div class="post2"><b><bdi>Iris</bdi></b><span>لتشغيل الشيدرز</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Iris">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Complementary Shaders</bdi></b><span>شيدر جميل للإضاءة والماء</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/shaders?q=Complementary%20Shaders">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Continuity</bdi></b><span>زجاج ومكعبات متصلة الشكل</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Continuity">تحميل من Modrinth</a></div><div class="post2"><b><bdi>LambDynamicLights</bdi></b><span>المشعل يضيء وهو في يدك</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=LambDynamicLights">تحميل من Modrinth</a></div><div class="post2"><b><bdi>3D Skin Layers</bdi></b><span>طبقات السكن بشكل ثلاثي الأبعاد</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=3D%20Skin%20Layers">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Falling Leaves</bdi></b><span>أوراق تتساقط من الأشجار</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Falling%20Leaves">تحميل من Modrinth</a></div></div><div class="panel soc modg" id="mod-power" hidden><h3>💪 القوة</h3><div class="post2"><b><bdi>AppleSkin</bdi></b><span>يوضح قيمة الأكل والتشبع</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=AppleSkin">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Zoomify</bdi></b><span>تقريب الرؤية</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Zoomify">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Mod Menu</bdi></b><span>لإدارة إعدادات المودات</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Mod%20Menu">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Mouse Tweaks</bdi></b><span>ترتيب الحقيبة أسرع</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Mouse%20Tweaks">تحميل من Modrinth</a></div><div class="post2"><b><bdi>Controlling</bdi></b><span>بحث في أزرار التحكم</span><a class="get" target="_blank" rel="noopener" href="https://modrinth.com/mods?q=Controlling">تحميل من Modrinth</a></div></div><div class="panel soc modg" id="mod-hack" hidden><p id="noob">أنت نوب! روح تدرّب، لا تستعمل الهاك 😄</p><a class="choose" href="#cat-pvp">ابدأ التدريب</a></div></section>
+  <section id="weekpage" hidden><a class="back" href="#">→ رجوع إلى الأقسام</a>
+    <div class="panel soc"><h3>جدول الأسبوع</h3><p class="pre" id="plan">لم يُعلن بعد</p></div>
+    <div class="panel soc"><h3>🏆 بطولة 1v1</h3><p class="pre" id="cup">لم يُعلن بعد</p><a class="choose" id="cupgo" target="_blank" rel="noopener" href="https://wa.me/213655237409">سجّل في البطولة عبر واتساب</a></div>
+    <div class="panel soc"><h3>⭐ متدرب الأسبوع</h3><p class="pre" id="star">لم يُعلن بعد</p></div></section>
+  <section id="setuppage" hidden><a class="back" href="#">→ رجوع إلى الأقسام</a>
+    <div class="panel soc"><h3>🎯 أفضل الإعدادات</h3><p class="note">إعدادات مقترحة، عدّلها حسب راحتك.</p><div class="post2"><b><bdi>عام</bdi></b><span>حساسية الفأرة: ابدأ بقيمة متوسطة وغيّرها قليلاً حتى يثبت تصويبك. FOV بين 90 و110. فعّل Raw Input إن وجد.</span></div><div class="post2"><b><bdi>Sword</bdi></b><span>1: السيف</span></div><div class="post2"><b><bdi>Axe</bdi></b><span>1: الفأس، 2: السيف، اليد الثانية: الدرع</span></div><div class="post2"><b><bdi>UHC</bdi></b><span>1: السيف، 2: الفأس، 3: القوس، 4: دلو الماء، 5: دلو اللافا، 6: المكعبات، 7: التفاح الذهبي</span></div><div class="post2"><b><bdi>Pot</bdi></b><span>1: السيف، 2: لؤلؤة الإندر، 3 إلى 9: الجرعات</span></div><div class="post2"><b><bdi>Crystal</bdi></b><span>1: السيف، 2: الأوبسيديان، 3: الكريستال، 4: اللؤلؤة، 5: الطوطم، 6: التفاح الذهبي</span></div><div class="post2"><b><bdi>Mace</bdi></b><span>1: السيف، 2: الفأس، 3: الصولجان، 4: Wind Charge، 5: التفاح الذهبي</span></div><div class="post2"><b><bdi>BedFight</bdi></b><span>1: السيف، 2: المكعبات، 3: المعول، 4: الفأس</span></div></div></section>
+  <section id="home" hidden>
+    <a class="back" href="#">→ رجوع إلى الأقسام</a>
+    <h1 id="title"></h1>
+    <p class="sub" id="hint"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="detail" hidden>
+    <a class="back" id="back" href="#">→ رجوع</a>
+    <div class="panel">
+      <h2 id="name"></h2>
+      <p id="desc"></p>
+      <h3 id="label"></h3>
+      <dl id="skills"></dl>
+      <div class="prices"><h3>أسعار التدريب</h3><ul><li><span>التدريب المكثف</span><b><bdi>300 دج</bdi></b><p>باقة متكاملة من جميع النواحي: أعلّمك كيف تقوم بالمهارات، مع الفيديوهات اللازمة لتدريبك بشكل قوي، وأعلّمك داخل اللعبة حتى تحترف مهما كنت نوب. تشمل 5 أطوار.</p><a class="choose" target="_blank" rel="noopener" data-pack="التدريب المكثف" data-price="300" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D9%83%D8%AB%D9%81%20%28300%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li><li><span>تدريب متوسط</span><b><bdi>200 دج</bdi></b><p>أشرح لك المهارات بالكلام وأنت تنفذها، مع فيديوهات إضافية. مناسبة إذا كانت لديك بعض الخبرة. تختار طورين.</p><a class="choose" target="_blank" rel="noopener" data-pack="تدريب متوسط" data-price="200" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%AA%D9%88%D8%B3%D8%B7%20%28200%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li><li><span>تدريب عادي</span><b><bdi>100 دج</bdi></b><p>أدربك وأعلّمك مهارات PvP في قتال 1v1. تختار طوراً واحداً.</p><a class="choose" target="_blank" rel="noopener" data-pack="تدريب عادي" data-price="100" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%B9%D8%A7%D8%AF%D9%8A%20%28100%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li></ul></div>
+<div class="prices pay"><h3>طرق الدفع</h3><ul><li><span>شحن رصيد موبيليس</span><b><bdi>Mobilis</bdi></b></li><li><span>شحن رصيد جازي</span><b><bdi>Djezzy</bdi></b></li><li><span>بريدي موب</span><b><bdi>BaridiMob</bdi></b></li></ul><p class="note">تواصل معنا على الواتساب لتأكيد رقم الدفع قبل الإرسال.</p></div>
+      <h3 class="cta">انتهت المهارات؟ لتتدرب اتصل بنا</h3>
+      <div class="row">
+        <a class="num call" id="call"><bdi>06******</bdi></a>
+        <a class="num" id="wa" target="_blank" rel="noopener">واتساب</a>
+      </div>
+      <button class="copy" id="copy" type="button">نسخ الرقم للاتصال</button>
+      <p class="note" id="note" aria-live="polite"></p>
+      <p class="warn"><strong>تنبيه:</strong> أنا ليس لي ذنب في شحن رصيد لرقم خاطئ.</p>
+    </div>
+  </section>
+</main>
+<script>
+const PHONE = "0655237409";
+const MODES = [
+ ["sword","Sword","قتال بالسيف"],["axe","Axe","الفأس والدرع"],["uhc","UHC","بدون تجديد صحة تلقائي"],
+ ["pot","Pot","جرعات العلاج"],["nethpot","NethPot","جرعات بعتاد النذرايت"],["smp","SMP","عتاد سيرفرات النجاة"],
+ ["crystal","Crystal","كريستال الإند"],["mace","Mace","سلاح الصولجان"],["bow","Bow","القوس والسهام"],
+ ["sumo","Sumo","ادفع خصمك خارج الحلبة"],["boxing","Boxing","عدّ الضربات"],["combo","Combo","ضربات متتالية سريعة"],
+ ["bedfight","BedFight","حماية السرير وكسره"],["builduhc","BuildUHC","قتال مع البناء"],["gapple","Gapple","التفاح الذهبي"],
+ ["soup","Soup","العلاج بالحساء"],["cart","Cart","عربات TNT"],["bridge","Bridge","الجسر والتسجيل"]];
+const SKILLS = {"sword": [["W-Tap", "اترك زر التقدم لحظة ثم اضغطه من جديد بين الضربات لتدفع خصمك أبعد."], ["Strafing", "تحرك يميناً ويساراً أثناء القتال حتى يصعب على خصمك تصويبك."], ["الضربة الحرجة", "اقفز واضرب وأنت تنزل لتسبب ضرراً أكبر."]], "axe": [["تعطيل الدرع", "اضرب درع خصمك بالفأس ليتوقف عن العمل لبضع ثوانٍ، ثم هاجمه."], ["توقيت الضربة", "انتظر امتلاء مؤشر الهجوم قبل أن تضرب."], ["استعمال الدرع", "ارفع الدرع وقت هجوم الخصم وأنزله لترد عليه."]], "uhc": [["دلو الماء", "ضع الماء لتطفئ النار أو توقف تقدم الخصم، ثم استرجعه."], ["دلو اللافا", "ضع اللافا تحت خصمك لتجبره على التراجع."], ["توقيت التفاحة الذهبية", "كلها قبل أن تنخفض صحتك كثيراً وأنت بعيد عن الضربات."]], "pot": [["رمي الجرعة", "ارمِ جرعة العلاج تحت قدميك بسرعة ثم عد للقتال."], ["ترتيب الشريط", "انقل الجرعات من الحقيبة إلى الشريط عندما تبتعد عن خصمك."], ["الهروب للعلاج", "اصنع مسافة قبل العلاج حتى لا يستفيد خصمك من جرعتك."]], "nethpot": [["إصلاح العتاد", "استعمل قوارير الخبرة لإصلاح درعك المزود بسحر Mending."], ["جرعات القوة والسرعة", "جددها قبل انتهاء مفعولها."], ["إدارة العلاج", "لا تهدر الجرعات واستعملها عند الحاجة."]], "smp": [["تبديل الطوطم", "ضع طوطماً جديداً في اليد الثانية فور استعمال الأول."], ["لؤلؤة الإندر", "استعملها للهروب أو للحاق بخصمك."], ["كسر الدرع", "بدّل إلى الفأس لتعطيل الدرع ثم ارجع إلى السيف."]], "crystal": [["وضع الكريستال", "ضع الأوبسيديان ثم الكريستال وفجّره بسرعة قرب خصمك."], ["تعبئة الطوطم", "أعد وضع الطوطم في يدك الثانية فوراً بعد كل انفجار يقتلك."], ["الحماية من الانفجار", "استعمل موقعك والمكعبات لتقليل الضرر الذي يصيبك."]], "mace": [["القفز بشحنة الرياح", "ارمِ Wind Charge تحتك لترتفع عالياً."], ["ضربة السقوط", "اضرب بالصولجان وأنت تسقط، فكلما زاد الارتفاع زاد الضرر."], ["كسر الدرع ثم الضرب", "عطّل الدرع بالفأس ثم بدّل بسرعة إلى الصولجان."]], "bow": [["التصويب المسبق", "صوّب أمام خصمك المتحرك وليس عليه مباشرة."], ["حساب المسافة", "ارفع التصويب قليلاً كلما كان الهدف أبعد."], ["الحركة أثناء الشحن", "تحرك جانبياً وأنت تشد القوس."]], "sumo": [["W-Tap", "أعد ضغط زر التقدم بين الضربات لتزيد الدفع."], ["التحكم بالوسط", "ابقَ في وسط الحلبة وادفع خصمك نحو الحافة."], ["Strafing", "تحرك جانبياً لتغير اتجاه الدفع لصالحك."]], "boxing": [["الكومبو", "حافظ على ضربات متتالية دون أن تعطي خصمك فرصة للرد."], ["ضبط المسافة", "اضرب من أقصى مدى تصل إليه."], ["دقة التصويب", "أبقِ المؤشر على خصمك حتى لا تضيع ضرباتك."]], "combo": [["تتبع الهدف", "حرّك الفأرة بهدوء ليبقى المؤشر على خصمك."], ["الخروج من الكومبو", "تحرك جانبياً لتكسر سلسلة ضربات الخصم."], ["المبادرة", "حاول أن تكون صاحب الضربة الأولى."]], "bedfight": [["بناء الجسر", "تدرب على وضع المكعبات وأنت تتحرك للخلف."], ["حماية السرير", "غطِّ سريرك بطبقات من المكعبات."], ["كسر السرير", "استعمل الأداة المناسبة لكل نوع من المكعبات لتصل بسرعة."]], "builduhc": [["البناء الدفاعي", "ضع مكعبات تحميك من السهام وقت العلاج."], ["صنارة الصيد", "اسحب بها إيقاع خصمك وأوقف اندفاعه ثم اضرب."], ["الماء واللافا", "استعملهما لقطع طريق الخصم أو إجباره على التحرك."]], "gapple": [["توقيت الأكل", "جدد مفعول التفاحة قبل انتهائه."], ["الضربة الحرجة", "اضرب أثناء النزول من القفزة."], ["مراقبة الدرع", "انتبه لمتانة عتادك طوال القتال."]], "soup": [["الشرب السريع", "انتقل إلى الحساء واضغط الزر الأيمن ثم ارجع للسيف فوراً."], ["رمي الوعاء", "تخلص من الوعاء الفارغ لتفسح مكاناً."], ["تعبئة الشريط", "املأ الشريط بالحساء عندما تجد فرصة."]], "cart": [["وضع العربة", "ضع السكة ثم عربة TNT بسرعة في مكان خصمك."], ["التفجير بالسهم", "أطلق سهماً مشتعلاً على العربة لتنفجر."], ["الدفاع", "استعمل الدرع وابتعد عن عربات الخصم."]], "bridge": [["البناء السريع", "ابنِ جسرك بسرعة دون أن تسقط."], ["الدفع بالقوس", "أصب خصمك على الجسر لتسقطه."], ["اختيار وقت الهجوم", "اندفع نحو الهدف عندما يكون خصمك بعيداً."]]};
+const SCENES = {"sword": ["P 80 100;E 210 100;A 120 75 75 75;A 90 55 160 55;I ⚔️ 150 90", "P 150 100;E 250 100;A 125 65 60 65;A 175 65 215 35;I ⚔️ 235 25", "P 110 62;E 200 100;C 40 100 60 0 100 20;A 140 40 175 62;I 💥 190 28"], "axe": ["P 80 100;E 210 100;I 🪓 130 65;A 145 62 175 62;I 🛡️ 178 70;I 💥 185 35", "P 80 100;E 220 100;I ⏱️ 150 40;I 🪓 150 85", "P 80 100;E 220 100;I 🛡️ 110 70;I ⚔️ 180 65;A 170 55 130 55"], "uhc": ["P 70 100;E 230 100;I 🪣 110 55;C 125 45 160 25 180 85;W 180 100", "P 70 100;E 230 100;I 🪣 110 55;C 125 45 175 20 225 88;L 230 100", "P 60 100;E 260 100;I 🍎 105 60;I ❤️ 105 25;A 185 70 245 70;A 245 70 185 70"], "pot": ["P 120 100;E 260 100;I 🧪 160 30;C 140 40 185 55 130 95;I ❤️ 80 40", "P 70 100;I 🎒 150 40;A 150 52 150 78;B 120 100;B 150 100;B 180 100;I 🧪 150 98", "P 100 100;E 250 100;A 80 60 30 60;I 🧪 135 55"], "nethpot": ["P 90 100;I 🛡️ 150 65;I 🧪 220 35;C 210 45 180 40 162 55;I ✨ 150 30", "P 150 100;I 🧪 80 55;I 🧪 220 55;I 💪 80 95;I 💨 220 95", "P 100 100;I 🧪 170 65;I 🧪 205 65;I 🧪 240 65;I ❤️ 100 15"], "smp": ["P 130 100;I 🗿 185 70;C 195 45 175 15 148 55;I ❤️ 80 45", "P 50 100;E 260 100;C 70 55 140 -10 220 70;I 🔮 140 30", "P 80 100;E 210 100;I 🪓 125 55;I 🛡️ 178 70;A 130 80 130 100;I ⚔️ 150 95"], "crystal": ["P 60 100;E 220 100;B 160 100;I 💎 160 70;I 💥 175 35;A 90 65 135 65", "P 130 100;I 💥 235 55;I 🗿 80 60;A 90 70 112 75;I ❤️ 130 15", "P 60 100;B 140 100;B 140 78;B 140 56;I 💥 220 65;I 🛡️ 100 65"], "mace": ["P 110 45;E 230 100;I 💨 110 90;A 75 90 75 30", "P 120 40;E 200 100;A 140 35 185 55;I 🔨 160 75;I 💥 235 40", "P 80 100;E 210 100;I 🪓 115 40;I 🛡️ 178 70;A 130 40 155 40;I 🔨 175 25"], "bow": ["P 40 100;E 190 100;A 205 70 255 70;C 65 60 150 15 262 58;I 🏹 70 70", "P 40 100;E 260 100;C 65 60 150 -15 250 45;I 🏹 70 70;I 🎯 150 90", "P 80 100;E 250 100;I 🏹 110 60;A 55 70 20 70;A 105 90 140 90"], "sumo": ["P 80 100;E 190 100;A 105 65 160 65;A 215 65 265 65;I 💥 150 35", "P 140 100;E 230 100;I 🎯 140 18;A 245 80 285 100", "P 130 100;E 230 100;C 105 90 80 40 130 30;A 150 40 215 55"], "boxing": ["P 100 100;E 200 100;I 👊 150 55;I 💥 175 25;I 🔥 100 18", "P 70 100;E 230 100;A 90 65 205 65;A 205 65 90 65;I 👊 150 40", "P 70 100;E 230 100;A 95 55 200 55;I 🎯 230 65"], "combo": ["P 60 100;E 220 100;A 90 62 195 62;A 220 30 265 30;I 🎯 220 62", "P 100 100;E 180 100;C 90 40 40 20 35 85;I 💨 140 40", "P 80 100;E 220 100;A 100 65 190 65;I 1️⃣ 140 35;I 💥 195 35"], "bedfight": ["P 70 55;B 70 78;B 100 78;B 130 78;B 160 78;A 130 40 190 40", "I 🛏️ 150 88;B 105 100;B 195 100;B 105 76;B 195 76;B 120 52;B 150 52;B 180 52", "P 60 100;I ⛏️ 130 60;B 170 100;B 170 76;I 🛏️ 230 88"], "builduhc": ["P 60 100;B 120 100;B 120 76;B 120 52;I 🍎 85 30;I 🏹 240 60;A 220 60 150 60", "P 60 100;E 240 100;I 🎣 100 55;C 112 45 175 15 228 60", "P 60 100;E 200 100;W 130 100;L 260 100;A 215 65 245 65"], "gapple": ["P 130 100;I 🍎 180 60;I ⏱️ 230 40;I ❤️ 80 40", "P 110 62;E 200 100;C 40 100 60 0 100 20;A 140 40 175 62;I ⚔️ 160 80", "P 90 100;I 🛡️ 170 55;I 🔍 215 75;B 160 100;B 190 100"], "soup": ["P 90 100;I 🥣 145 60;I ❤️ 90 15;I ⚔️ 230 60;A 165 55 205 55", "P 110 100;I 🥣 220 85;C 130 55 180 15 215 65", "I 🎒 80 55;A 100 55 150 70;B 170 100;B 200 100;B 230 100;I 🥣 200 98"], "cart": ["P 60 100;E 240 100;I 🛤️ 210 95;I 🧨 210 65;A 90 65 180 65", "P 50 100;I 🏹 80 60;C 95 50 160 25 215 80;I 🔥 150 35;I 🧨 230 85;I 💥 260 45", "P 90 100;I 🛡️ 125 65;I 🧨 240 85;A 60 70 20 70"], "bridge": ["P 80 55;B 60 78;B 90 78;B 120 78;B 150 78;A 130 35 220 35", "P 40 100;E 200 65;B 170 88;B 200 88;B 230 88;I 🏹 70 60;C 85 50 130 15 188 40", "P 90 100;E 40 40;A 115 70 215 70;I 🏁 245 70"]};
+const PIX = {"⚔️": "<path fill=\"#ffffff\" d=\"M6 0h1v1h-1zM7 0h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1z\"/><path fill=\"#3fd6d0\" d=\"M7 1h1v1h-1zM6 2h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M0 3h1v1h-1zM1 4h1v1h-1zM2 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM0 7h1v1h-1zM5 7h1v1h-1z\"/>", "💥": "<path fill=\"#f5c531\" d=\"M0 0h1v1h-1zM3 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1z\"/><path fill=\"#ef7b1f\" d=\"M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M3 3h1v1h-1z\"/>", "🪓": "<path fill=\"#9aa7b4\" d=\"M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M5 1h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1zM7 7h1v1h-1z\"/>", "🛡️": "<path fill=\"#1b2430\" d=\"M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1z\"/><path fill=\"#9aa7b4\" d=\"M3 1h1v1h-1zM4 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1z\"/>", "⏱️": "<path fill=\"#1b2430\" d=\"M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1z\"/>", "🪣": "<path fill=\"#1b2430\" d=\"M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM7 1h1v1h-1z\"/><path fill=\"#9aa7b4\" d=\"M0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1z\"/><path fill=\"#2f6fd6\" d=\"M1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1z\"/>", "🍎": "<path fill=\"#3e9b45\" d=\"M4 0h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M3 1h1v1h-1zM4 2h1v1h-1z\"/><path fill=\"#f5c531\" d=\"M1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M2 3h1v1h-1zM1 4h1v1h-1z\"/>", "❤️": "<path fill=\"#1b2430\" d=\"M1 0h1v1h-1zM2 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1z\"/><path fill=\"#d63a3a\" d=\"M1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M2 2h1v1h-1z\"/>", "🧪": "<path fill=\"#8a5a2b\" d=\"M3 0h1v1h-1zM4 0h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M3 1h1v1h-1zM4 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z\"/><path fill=\"#d63a3a\" d=\"M2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z\"/>", "🎒": "<path fill=\"#1b2430\" d=\"M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z\"/><path fill=\"#f5c531\" d=\"M1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1z\"/>", "✨": "<path fill=\"#f5c531\" d=\"M2 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM1 6h1v1h-1z\"/>", "💪": "<path fill=\"#d63a3a\" d=\"M3 0h1v1h-1zM4 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1z\"/>", "💨": "<path fill=\"#ffffff\" d=\"M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1z\"/>", "🗿": "<path fill=\"#f5c531\" d=\"M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z\"/><path fill=\"#1b2430\" d=\"M2 1h1v1h-1zM5 1h1v1h-1z\"/>", "🔮": "<path fill=\"#1b2430\" d=\"M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z\"/><path fill=\"#3e9b45\" d=\"M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1z\"/><path fill=\"#3fd6d0\" d=\"M3 2h1v1h-1zM2 3h1v1h-1z\"/>", "💎": "<path fill=\"#9b4fd1\" d=\"M3 0h1v1h-1zM4 0h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1z\"/>", "🔨": "<path fill=\"#9aa7b4\" d=\"M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1z\"/><path fill=\"#1b2430\" d=\"M2 2h1v1h-1zM5 2h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1z\"/>", "🏹": "<path fill=\"#8a5a2b\" d=\"M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M3 1h1v1h-1zM3 2h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1z\"/><path fill=\"#1b2430\" d=\"M0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1z\"/><path fill=\"#9aa7b4\" d=\"M7 3h1v1h-1z\"/>", "🎯": "<path fill=\"#d63a3a\" d=\"M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1z\"/>", "👊": "<path fill=\"#8a5a2b\" d=\"M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z\"/><path fill=\"#1b2430\" d=\"M1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1z\"/><path fill=\"#2f6fd6\" d=\"M2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z\"/>", "🔥": "<path fill=\"#d63a3a\" d=\"M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1z\"/><path fill=\"#ef7b1f\" d=\"M3 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z\"/><path fill=\"#f5c531\" d=\"M3 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1z\"/>", "1️⃣": "<path fill=\"#ffffff\" d=\"M3 0h1v1h-1zM4 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z\"/>", "🛏️": "<path fill=\"#ffffff\" d=\"M0 2h1v1h-1zM1 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1z\"/><path fill=\"#d63a3a\" d=\"M2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1z\"/>", "⛏️": "<path fill=\"#3fd6d0\" d=\"M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM7 1h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1z\"/>", "🎣": "<path fill=\"#8a5a2b\" d=\"M7 0h1v1h-1zM6 1h1v1h-1zM5 2h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1zM1 6h1v1h-1zM0 7h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M7 1h1v1h-1zM7 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1z\"/><path fill=\"#d63a3a\" d=\"M6 6h1v1h-1zM7 6h1v1h-1z\"/>", "🥣": "<path fill=\"#d63a3a\" d=\"M0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M1 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1z\"/><path fill=\"#3e9b45\" d=\"M3 2h1v1h-1z\"/>", "🔍": "<path fill=\"#1b2430\" d=\"M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1z\"/><path fill=\"#3fd6d0\" d=\"M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M2 2h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M5 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1z\"/>", "🛤️": "<path fill=\"#9aa7b4\" d=\"M0 0h1v1h-1zM7 0h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1z\"/><path fill=\"#8a5a2b\" d=\"M0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z\"/>", "🧨": "<path fill=\"#d63a3a\" d=\"M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1z\"/><path fill=\"#1b2430\" d=\"M1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z\"/><path fill=\"#9aa7b4\" d=\"M0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1z\"/>", "🏁": "<path fill=\"#8a5a2b\" d=\"M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 7h1v1h-1z\"/><path fill=\"#1b2430\" d=\"M1 0h1v1h-1zM3 0h1v1h-1zM5 0h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1z\"/>"};
+function man(x,y,c,t){
+  const r = (dx,dy,w,h,f) => `<rect x="${x+dx}" y="${y+dy}" width="${w}" height="${h}" fill="${f}"/>`;
+  return r(-9,-52,18,16,"#cfd8e3") + r(-9,-52,18,5,c) + r(-6,-45,12,3,"#1b2430") + r(-8,-36,16,20,c) + r(-14,-36,6,18,c) + r(8,-36,6,18,c) + r(-8,-16,7,16,"#2b3646") + r(1,-16,7,16,"#2b3646") + `<text x="${x}" y="${y+15}" fill="#ffffff" stroke="#10243a" stroke-width="3" paint-order="stroke" font-size="12" font-weight="bold">${t}</text>`;
+}
+const GROUND = Array.from({length:15},(_,i) => `<rect x="${i*20}" y="100" width="20" height="22" fill="${i%2?"#6b4a30":"#75533a"}"/><rect x="${i*20}" y="100" width="20" height="4" fill="${i%2?"#e8f4ff":"#ffffff"}"/>`).join("");
+function scene(code,id,label){
+  const g = code.split(";").map(part => {
+    const [t,...v] = part.split(" "), n = v.map(Number);
+    if(t==="P") return man(n[0],n[1],"var(--acc)","أنت");
+    if(t==="E") return man(n[0],n[1],"#c62f2f","الخصم");
+    if(t==="A"||t==="C") return `<path d="M${n[0]} ${n[1]}${t==="A"?"L":"Q"}${v.slice(2).join(" ")}" stroke="#10243a" stroke-width="3" stroke-dasharray="6 4" fill="none" marker-end="url(#${id})"/>`;
+    if(t==="I") return `<g transform="translate(${n[1]-14} ${n[2]-14}) scale(3.5)" shape-rendering="crispEdges">${PIX[v[0]]}</g>`;
+    const col = t==="W" ? "#2f8fe0" : t==="L" ? "#e8691c" : "#8a99a8";
+    return `<rect x="${n[0]-14}" y="${n[1]-(t==="B"?22:8)}" width="${t==="B"?28:44}" height="${t==="B"?22:8}" fill="${col}" stroke="#1b2430" stroke-width="2"/>`;
+  }).join("");
+  return `<svg viewBox="0 -18 300 140" role="img" aria-label="رسم يوضح ${label}" text-anchor="middle" direction="rtl"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10243a"/></marker></defs><rect x="0" y="-18" width="300" height="140" fill="#a9d8f5"/><g shape-rendering="crispEdges">${GROUND}</g>${g}</svg>`;
+}
+const $ = id => document.getElementById(id);
+const CATS = [["pvp", "PvP", "أطوار القتال", []]];
+const card = (h,n,d) => `<a class="mode" href="#${h}"><b>${n}</b><small>${d}</small></a>`;
+$("catgrid").innerHTML = CATS.map(c => card("cat-"+c[0], c[1], c[2])).join("") + card("control","🕹️ تحسين التحكم","تمارين التصويب والنقر") + card("mods","🧩 المودات","FPS والجمال والقوة") + card("week","📅 الأسبوع","الجدول والبطولة") + card("setup","🎯 أفضل الإعدادات","للاعبي PvP") + `<div class="mode soon"><b>فارمات</b><small><bdi>soon...</bdi></small></div>`;
+function show(){
+  const h = location.hash.slice(1), pvp = MODES.find(x => x[0] === h);
+  let m = pvp, cat = pvp ? CATS[0] : CATS.find(c => "cat-" + c[0] === h);
+  if(!m) for(const c of CATS){ const f = c[3].find(x => x[0] === h); if(f){ m = f; cat = c; } }
+  $("cats").hidden = !!cat; $("home").hidden = !cat || !!m; $("detail").hidden = !m; $("note").textContent = "";
+  for(const x of ["week","setup","control","mods"]){ $(x + "page").hidden = h !== x; if(h === x) $("cats").hidden = true; }
+  window.scrollTo(0,0);
+  if(!cat) return;
+  const isPvp = cat[0] === "pvp";
+  if(!m){
+    $("title").textContent = cat[1];
+    $("hint").textContent = isPvp ? "اختر طور الـ PvP الذي تريد التدرب عليه" : "اختر ما تريد تعلمه";
+    $("grid").innerHTML = (isPvp ? MODES : cat[3]).map(x => card(x[0], x[1], x[2])).join("");
+    return;
+  }
+  $("back").href = "#cat-" + cat[0];
+  $("name").textContent = m[1]; $("desc").textContent = m[2];
+  $("label").textContent = isPvp ? "المهارات" : "الشرح";
+  $("skills").innerHTML = (isPvp ? SKILLS[m[0]] : m[3]).map((k,i) => `<div><dt><bdi>${k[0]}</bdi></dt><dd>${k[1]}</dd>${isPvp ? `<dd>${scene(SCENES[m[0]][i], "tip"+i, k[0])}</dd>` : ""}</div>`).join("");
+  document.querySelector(".cta").textContent = isPvp ? "انتهت المهارات؟ لتتدرب اتصل بنا" : "انتهى الشرح؟ لتتدرب اتصل بنا";
+  $("wa").href = "https://wa.me/213" + PHONE.slice(1) + "?text=" + encodeURIComponent(t("مرحبا، أريد التدرب على") + " " + t(m[1]));
+}
+$("call").href = "tel:+213" + PHONE.slice(1);
+$("copy").addEventListener("click", () => {
+  const fail = () => { $("note").textContent = "تعذر النسخ على هذا المتصفح"; };
+  try { navigator.clipboard.writeText(PHONE).then(() => $("note").textContent = "تم نسخ الرقم، الصقه في تطبيق المكالمات", fail); } catch(e) { fail(); }
+});
+addEventListener("hashchange", show); show();
+// حسابات محلية: لا تُحفظ كلمة السر نفسها، بل بصمتها (PBKDF2) مع ملح عشوائي
+const mem = {};
+const get = (st,k) => { try { return window[st].getItem(k) ?? mem[st+k] ?? null; } catch(e) { return mem[st+k] ?? null; } };
+const put = (st,k,v) => { mem[st+k] = v; try { v === null ? window[st].removeItem(k) : window[st].setItem(k,v); } catch(e) {} };
+const accounts = () => { try { return JSON.parse(get("localStorage","snowy-users")) || {}; } catch(e) { return {}; } };
+const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,"0")).join("");
+// بصمة بديلة للمتصفحات التي لا توفر التشفير المدمج
+function simple(text){
+  let a = 0x811c9dc5, b = 0x01000193;
+  for(let r = 0; r < 2000; r++) for(let i = 0; i < text.length; i++){ const c = text.charCodeAt(i) + r; a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c ^ (a >>> 13), 2246822519); }
+  return (a >>> 0).toString(16) + (b >>> 0).toString(16);
+}
+async function strong(pass,salt){
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:new TextEncoder().encode(salt), iterations:310000}, key, 256));
+}
+async function make(pass){
+  const salt = Date.now().toString(36) + Math.random().toString(36).slice(2);
+  try { return {salt, alg:"pbkdf2", hash: await strong(pass,salt)}; }
+  catch(e) { return {salt, alg:"simple", hash: simple(salt + pass)}; }
+}
+async function check(pass,acc){
+  try { return (acc.alg === "simple" ? simple(acc.salt + pass) : await strong(pass,acc.salt)) === acc.hash; }
+  catch(e) { return false; }
+}
+// تصغير الصورة إلى مربع صغير قبل حفظها
+function shrink(file){
+  return new Promise((ok,no) => {
+    if(!file || !file.type.startsWith("image/")) return no();
+    const r = new FileReader(); r.onerror = no;
+    r.onload = () => { const img = new Image(); img.onerror = no; img.onload = () => {
+      const c = document.createElement("canvas"), m = Math.min(img.width,img.height); c.width = c.height = 128;
+      c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,128,128);
+      ok(c.toDataURL("image/jpeg",.8));
+    }; img.src = r.result; };
+    r.readAsDataURL(file);
+  });
+}
+const blank = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#6d28d9"/><circle cx="64" cy="50" r="24" fill="#fff"/><path d="M20 128c0-60 88-60 88 0z" fill="#fff"/></svg>');
+const safePic = v => typeof v === "string" && v.startsWith("data:image/jpeg;base64,") ? v : blank;
+function drawProfile(name){
+  if(!$("myprof") || !name) return;
+  const all = accounts(), id = "u:" + name.toLowerCase(), acc = all[id];
+  if(!acc) return;
+  if(!acc.pid){ acc.pid = "SN-" + Math.random().toString(36).slice(2,10).toUpperCase(); put("localStorage","snowy-users",JSON.stringify(all)); }
+  $("pname").textContent = name; $("pid").textContent = "ID: " + acc.pid; $("pic").src = safePic(acc.av); $("pmsg").textContent = "";
+  $("picfile").onchange = async e => {
+    try { const now = accounts(); now[id].av = await shrink(e.target.files[0]); put("localStorage","snowy-users",JSON.stringify(now)); $("pic").src = now[id].av; $("pmsg").textContent = "تم تغيير الصورة"; }
+    catch(err) { $("pmsg").textContent = "اختر ملف صورة صالحاً"; }
+    e.target.value = "";
+  };
+}
+// قائمة الحسابات المسجلة على هذا الجهاز. الدخول يتطلب كلمة السر دائماً
+function showForm(name){
+  $("picker").hidden = true; $("fields").hidden = false; $("allacc").hidden = !Object.keys(accounts()).length;
+  $("user").value = name || ""; $("user").readOnly = !!name; $("pass").value = $("msg").textContent = ""; $("pass").type = "password";
+  $("eye").textContent = "إظهار كلمة السر";
+}
+function showAccounts(){
+  const list = Object.entries(accounts());
+  if(!list.length) return showForm();
+  $("picker").hidden = false; $("fields").hidden = true;
+  $("acclist").replaceChildren(...list.map(([id,a]) => {
+    const name = a.name || id.slice(2), b = document.createElement("button"), img = document.createElement("img"), label = document.createElement("bdi");
+    b.type = "button"; b.className = "acc"; img.className = "avatar mini"; img.alt = ""; img.src = safePic(a.av); label.textContent = name; b.append(img,label);
+    b.onclick = () => { showForm(name); $("pass").focus(); };
+    return b;
+  }));
+}
+function enter(name){
+  queueMicrotask(() => { if(!name){ showAccounts(); } });
+  queueMicrotask(() => drawProfile(name));
+  put("sessionStorage","snowy-session",name);
+  $("auth").hidden = !!name; $("site").hidden = !name;
+  $("who").textContent = name ? t("مرحباً") + " " + name : "";
+  $("user").value = $("pass").value = $("msg").textContent = "";
+}
+async function auth(){
+  const name = $("user").value.trim(), pass = $("pass").value, say = t => $("msg").textContent = t;
+  if(name.length < 2) return say("اكتب اسماً من حرفين على الأقل");
+  const all = accounts(), id = "u:" + name.toLowerCase(), isNew = !all[id]?.hash;
+  if(Number(get("localStorage","snowy-lock:" + id)) > Date.now()) return say("محاولات كثيرة، الحساب مقفل مؤقتاً");
+  if(isNew && !(pass.length >= 8 && /\p{L}/u.test(pass) && /\d/.test(pass))) return say("كلمة السر ضعيفة: 8 خانات على الأقل مع حروف وأرقام");
+  if(!pass) return say("كلمة السر 6 خانات على الأقل");
+  $("login").disabled = true; say("لحظة...");
+  try {
+    if(isNew){
+      all[id] = {...await make(pass), name};
+      put("localStorage","snowy-users",JSON.stringify(all));
+    } else if(!await check(pass,all[id])){
+      const f = Number(get("localStorage","snowy-fails:" + id)) + 1;
+      put("localStorage","snowy-fails:" + id,String(f));
+      $("pass").value = "";
+      if(f % 5 === 0){ put("localStorage","snowy-lock:" + id,String(Date.now() + Math.min(f/5,15) * 60000)); return say("محاولات كثيرة، الحساب مقفل مؤقتاً"); }
+      return say("هذا الاسم مسجل وكلمة السر خاطئة. للتسجيل من جديد اختر اسماً آخر");
+    }
+    put("localStorage","snowy-fails:" + id,"0"); location.hash = ""; enter(all[id].name || name);
+  } finally { $("login").disabled = false; }
+}
+$("login").addEventListener("click", auth);
+for(const i of ["user","pass"]) $(i).addEventListener("keydown", e => { if(e.key === "Enter") auth(); });
+$("eye").addEventListener("click", () => { const hide = $("pass").type === "text"; $("pass").type = hide ? "password" : "text"; $("eye").textContent = hide ? "إظهار كلمة السر" : "إخفاء كلمة السر"; });
+$("logout").addEventListener("click", () => { location.hash = ""; enter(null); });
+enter(get("sessionStorage","snowy-session"));
+const fx = $("fx"), cx = fx.getContext("2d");
+let W, H;
+function size(){ const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; fx.width = W*d; fx.height = H*d; cx.setTransform(d,0,0,d,0,0); }
+size();
+const dots = Array.from({length:70},() => ({x:Math.random()*W, y:Math.random()*H, r:1+Math.random()*3, v:.2+Math.random()*.7, p:Math.random()*7, c:["#c084fc","#a855f7","#f0abfc","#ffffff"][Math.random()*4|0]}));
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function paint(){
+  cx.clearRect(0,0,W,H);
+  for(const o of dots){
+    if(!still){ o.y += o.v; o.p += .02; o.x += Math.sin(o.p)*.3; if(o.y > H+5){ o.y = -5; o.x = Math.random()*W; } }
+    cx.globalAlpha = .65; cx.fillStyle = cx.shadowColor = o.c; cx.shadowBlur = 8;
+    cx.fillRect(o.x,o.y,o.r*1.6,o.r*1.6);
+  }
+  if(!still) requestAnimationFrame(paint);
+}
+paint(); addEventListener("resize",() => { size(); if(still) paint(); });
+const T = {"قتال بالسيف": ["Sword fighting"], "الفأس والدرع": ["Axe and shield"], "بدون تجديد صحة تلقائي": ["No natural health regen"], "جرعات العلاج": ["Healing potions"], "جرعات بعتاد النذرايت": ["Potions with netherite gear"], "عتاد سيرفرات النجاة": ["Survival server gear"], "كريستال الإند": ["End crystals"], "سلاح الصولجان": ["The mace weapon"], "القوس والسهام": ["Bow and arrows"], "ادفع خصمك خارج الحلبة": ["Push your opponent off the arena"], "عدّ الضربات": ["Count the hits"], "ضربات متتالية سريعة": ["Fast consecutive hits"], "حماية السرير وكسره": ["Defend and break beds"], "قتال مع البناء": ["Fighting with building"], "التفاح الذهبي": ["Golden apples"], "العلاج بالحساء": ["Healing with soup"], "عربات TNT": ["TNT minecarts"], "الجسر والتسجيل": ["Bridging and scoring"], "W-Tap": ["W-Tap"], "اترك زر التقدم لحظة ثم اضغطه من جديد بين الضربات لتدفع خصمك أبعد.": ["Release forward for a moment and press it again between hits to knock your opponent further."], "Strafing": ["Strafing"], "تحرك يميناً ويساراً أثناء القتال حتى يصعب على خصمك تصويبك.": ["Move left and right while fighting so you are harder to aim at."], "الضربة الحرجة": ["Critical hit"], "اقفز واضرب وأنت تنزل لتسبب ضرراً أكبر.": ["Jump and hit while falling to deal more damage."], "تعطيل الدرع": ["Disabling the shield"], "اضرب درع خصمك بالفأس ليتوقف عن العمل لبضع ثوانٍ، ثم هاجمه.": ["Hit the shield with an axe to disable it for a few seconds, then attack."], "توقيت الضربة": ["Hit timing"], "انتظر امتلاء مؤشر الهجوم قبل أن تضرب.": ["Wait for the attack indicator to fill before hitting."], "استعمال الدرع": ["Using your shield"], "ارفع الدرع وقت هجوم الخصم وأنزله لترد عليه.": ["Raise it when the opponent attacks and lower it to strike back."], "دلو الماء": ["Water bucket"], "ضع الماء لتطفئ النار أو توقف تقدم الخصم، ثم استرجعه.": ["Place water to put out fire or slow your opponent, then pick it up."], "دلو اللافا": ["Lava bucket"], "ضع اللافا تحت خصمك لتجبره على التراجع.": ["Place lava under your opponent to force them back."], "توقيت التفاحة الذهبية": ["Golden apple timing"], "كلها قبل أن تنخفض صحتك كثيراً وأنت بعيد عن الضربات.": ["Eat it before your health gets too low, while out of reach."], "رمي الجرعة": ["Throwing potions"], "ارمِ جرعة العلاج تحت قدميك بسرعة ثم عد للقتال.": ["Throw the healing potion at your feet quickly, then get back to the fight."], "ترتيب الشريط": ["Arranging the hotbar"], "انقل الجرعات من الحقيبة إلى الشريط عندما تبتعد عن خصمك.": ["Move potions from your inventory to the hotbar when you are away from your opponent."], "الهروب للعلاج": ["Retreat to heal"], "اصنع مسافة قبل العلاج حتى لا يستفيد خصمك من جرعتك.": ["Make distance before healing so your opponent does not benefit from your potion."], "إصلاح العتاد": ["Repairing gear"], "استعمل قوارير الخبرة لإصلاح درعك المزود بسحر Mending.": ["Use experience bottles to repair armor that has Mending."], "جرعات القوة والسرعة": ["Strength and speed potions"], "جددها قبل انتهاء مفعولها.": ["Renew them before they run out."], "إدارة العلاج": ["Managing healing"], "لا تهدر الجرعات واستعملها عند الحاجة.": ["Do not waste potions, use them when needed."], "تبديل الطوطم": ["Totem swap"], "ضع طوطماً جديداً في اليد الثانية فور استعمال الأول.": ["Put a new totem in your off hand as soon as one is used."], "لؤلؤة الإندر": ["Ender pearl"], "استعملها للهروب أو للحاق بخصمك.": ["Use it to escape or to catch up with your opponent."], "كسر الدرع": ["Breaking the shield"], "بدّل إلى الفأس لتعطيل الدرع ثم ارجع إلى السيف.": ["Switch to the axe to disable the shield, then return to the sword."], "وضع الكريستال": ["Placing crystals"], "ضع الأوبسيديان ثم الكريستال وفجّره بسرعة قرب خصمك.": ["Place obsidian, then the crystal, and detonate it quickly near your opponent."], "تعبئة الطوطم": ["Restocking totems"], "أعد وضع الطوطم في يدك الثانية فوراً بعد كل انفجار يقتلك.": ["Put a totem back in your off hand right after one is used by an explosion."], "الحماية من الانفجار": ["Blast protection"], "استعمل موقعك والمكعبات لتقليل الضرر الذي يصيبك.": ["Use your position and blocks to reduce the damage you take."], "القفز بشحنة الرياح": ["Wind charge jump"], "ارمِ Wind Charge تحتك لترتفع عالياً.": ["Throw a Wind Charge under you to launch high."], "ضربة السقوط": ["Smash attack"], "اضرب بالصولجان وأنت تسقط، فكلما زاد الارتفاع زاد الضرر.": ["Hit with the mace while falling. The higher you are, the more damage."], "كسر الدرع ثم الضرب": ["Shield break then hit"], "عطّل الدرع بالفأس ثم بدّل بسرعة إلى الصولجان.": ["Disable the shield with the axe, then quickly switch to the mace."], "التصويب المسبق": ["Leading shots"], "صوّب أمام خصمك المتحرك وليس عليه مباشرة.": ["Aim ahead of a moving opponent, not directly at them."], "حساب المسافة": ["Judging distance"], "ارفع التصويب قليلاً كلما كان الهدف أبعد.": ["Aim a little higher the farther the target is."], "الحركة أثناء الشحن": ["Moving while drawing"], "تحرك جانبياً وأنت تشد القوس.": ["Move sideways while you draw the bow."], "أعد ضغط زر التقدم بين الضربات لتزيد الدفع.": ["Press forward again between hits to increase knockback."], "التحكم بالوسط": ["Control the center"], "ابقَ في وسط الحلبة وادفع خصمك نحو الحافة.": ["Stay in the middle and push your opponent to the edge."], "تحرك جانبياً لتغير اتجاه الدفع لصالحك.": ["Move sideways to turn the knockback in your favor."], "الكومبو": ["Combo"], "حافظ على ضربات متتالية دون أن تعطي خصمك فرصة للرد.": ["Keep hitting in a row without letting your opponent respond."], "ضبط المسافة": ["Spacing"], "اضرب من أقصى مدى تصل إليه.": ["Hit from the farthest range you can reach."], "دقة التصويب": ["Aim accuracy"], "أبقِ المؤشر على خصمك حتى لا تضيع ضرباتك.": ["Keep the crosshair on your opponent so you do not miss."], "تتبع الهدف": ["Target tracking"], "حرّك الفأرة بهدوء ليبقى المؤشر على خصمك.": ["Move the mouse smoothly to keep the crosshair on your opponent."], "الخروج من الكومبو": ["Escaping a combo"], "تحرك جانبياً لتكسر سلسلة ضربات الخصم.": ["Move sideways to break your opponent's chain of hits."], "المبادرة": ["First hit"], "حاول أن تكون صاحب الضربة الأولى.": ["Try to land the first hit."], "بناء الجسر": ["Bridging"], "تدرب على وضع المكعبات وأنت تتحرك للخلف.": ["Practice placing blocks while moving backwards."], "حماية السرير": ["Bed defense"], "غطِّ سريرك بطبقات من المكعبات.": ["Cover your bed with layers of blocks."], "كسر السرير": ["Breaking the bed"], "استعمل الأداة المناسبة لكل نوع من المكعبات لتصل بسرعة.": ["Use the right tool for each block to get through quickly."], "البناء الدفاعي": ["Defensive building"], "ضع مكعبات تحميك من السهام وقت العلاج.": ["Place blocks that protect you from arrows while healing."], "صنارة الصيد": ["Fishing rod"], "اسحب بها إيقاع خصمك وأوقف اندفاعه ثم اضرب.": ["Use it to disrupt your opponent's rush, then hit."], "الماء واللافا": ["Water and lava"], "استعملهما لقطع طريق الخصم أو إجباره على التحرك.": ["Use them to block your opponent's path or force them to move."], "توقيت الأكل": ["Eating timing"], "جدد مفعول التفاحة قبل انتهائه.": ["Renew the apple effect before it ends."], "اضرب أثناء النزول من القفزة.": ["Hit while coming down from a jump."], "مراقبة الدرع": ["Watching armor"], "انتبه لمتانة عتادك طوال القتال.": ["Keep an eye on your gear durability during the fight."], "الشرب السريع": ["Quick souping"], "انتقل إلى الحساء واضغط الزر الأيمن ثم ارجع للسيف فوراً.": ["Switch to the soup, right click, then go back to the sword at once."], "رمي الوعاء": ["Dropping the bowl"], "تخلص من الوعاء الفارغ لتفسح مكاناً.": ["Get rid of the empty bowl to free space."], "تعبئة الشريط": ["Refilling the hotbar"], "املأ الشريط بالحساء عندما تجد فرصة.": ["Fill the hotbar with soup when you get a chance."], "وضع العربة": ["Placing the cart"], "ضع السكة ثم عربة TNT بسرعة في مكان خصمك.": ["Quickly place a rail and then a TNT minecart where your opponent is."], "التفجير بالسهم": ["Detonating with an arrow"], "أطلق سهماً مشتعلاً على العربة لتنفجر.": ["Shoot a flaming arrow at the cart to explode it."], "الدفاع": ["Defense"], "استعمل الدرع وابتعد عن عربات الخصم.": ["Use a shield and stay away from enemy carts."], "البناء السريع": ["Fast bridging"], "ابنِ جسرك بسرعة دون أن تسقط.": ["Build your bridge quickly without falling."], "الدفع بالقوس": ["Bow knockback"], "أصب خصمك على الجسر لتسقطه.": ["Shoot your opponent on the bridge to knock them off."], "اختيار وقت الهجوم": ["Choosing when to rush"], "اندفع نحو الهدف عندما يكون خصمك بعيداً.": ["Rush the goal when your opponent is far away."], "فارمات": ["Farms"], "اجمع الموارد تلقائياً": ["Collect resources automatically"], "أطوار القتال": ["Combat modes"], "فارم الحديد": ["Iron farm"], "غولم الحديد": ["Iron golem"], "القرويون": ["Villagers"], "ضع ثلاثة قرويين مع أسرّة في غرفة آمنة.": ["Put three villagers with beds in a safe room."], "الزومبي": ["Zombie"], "اجعلهم يرون زومبي محبوساً حتى يخافوا ويظهر الغولم.": ["Let them see a trapped zombie so they get scared and a golem spawns."], "التجميع": ["Collection"], "أسقط الغولم في اللافا واجمع الحديد بالقمع في صندوق.": ["Drop the golem into lava and collect the iron with a hopper into a chest."], "فارم قصب السكر": ["Sugar cane farm"], "حصاد تلقائي": ["Automatic harvest"], "الزراعة": ["Planting"], "ازرع القصب على رمل أو تراب بجانب الماء.": ["Plant cane on sand or dirt next to water."], "المراقب والمكبس": ["Observer and piston"], "يرصد المراقب نمو القصب فيكسره المكبس.": ["The observer detects growth and the piston breaks the cane."], "ضع قمعاً أو عربة قمع تنقل القصب إلى صندوق.": ["Use a hopper or hopper minecart to move the cane into a chest."], "فارم الوحوش": ["Mob farm"], "عظام وبارود وخيوط": ["Bones, gunpowder and string"], "الغرفة المظلمة": ["Dark room"], "ابنِ منصة مظلمة عالية لتظهر فيها الوحوش.": ["Build a high dark platform so mobs spawn on it."], "مجاري الماء": ["Water channels"], "يدفع الماء الوحوش إلى حفرة السقوط.": ["Water pushes the mobs into a drop hole."], "منطقة القتل": ["Kill area"], "قف في مكان آمن واضربها لتأخذ الخبرة والغنائم.": ["Stand somewhere safe and hit them to get XP and loot."], "التدريب": ["Training"], "سجّل الدخول للمتابعة": ["Sign in to continue"], "الاسم": ["Name"], "كلمة السر": ["Password"], "إظهار كلمة السر": ["Show password"], "إخفاء كلمة السر": ["Hide password"], "دخول / تسجيل جديد": ["Sign in / Register"], "اسم جديد: يُنشأ لك حساب مباشرة. كلمة السر 6 خانات على الأقل. الحساب محفوظ على هذا الجهاز فقط، فلا تستعمل كلمة سر حساباتك المهمة.": ["A new name creates an account right away. Password: at least 6 characters. The account is saved on this device only, so do not reuse an important password."], "تسجيل الخروج": ["Sign out"], "ماذا تريد أن تتعلم؟": ["What do you want to learn?"], "→ رجوع إلى الأقسام": ["← Back to sections"], "→ رجوع": ["← Back"], "اختر طور الـ PvP الذي تريد التدرب عليه": ["Choose the PvP mode you want to train"], "اختر ما تريد تعلمه": ["Choose what you want to learn"], "المهارات": ["Skills"], "الشرح": ["Guide"], "انتهت المهارات؟ لتتدرب اتصل بنا": ["Done with the skills? Contact us to train"], "انتهى الشرح؟ لتتدرب اتصل بنا": ["Done reading? Contact us to train"], "واتساب": ["WhatsApp"], "نسخ الرقم للاتصال": ["Copy number to call"], "تنبيه:": ["Notice:"], "أنا ليس لي ذنب في شحن رصيد لرقم خاطئ.": ["I am not responsible for credit sent to a wrong number."], "تعذر النسخ على هذا المتصفح": ["Copying is not possible in this browser"], "تم نسخ الرقم، الصقه في تطبيق المكالمات": ["Number copied, paste it in your phone app"], "اكتب اسماً من حرفين على الأقل": ["Enter a name of at least 2 letters"], "كلمة السر 6 خانات على الأقل": ["Password needs at least 6 characters"], "لحظة...": ["One moment..."], "5 محاولات خاطئة، انتظر دقيقة": ["5 wrong attempts, wait a minute"], "هذا الاسم مسجل وكلمة السر خاطئة. للتسجيل من جديد اختر اسماً آخر": ["This name exists and the password is wrong. To register, choose another name"], "محاولات كثيرة، انتظر دقيقة": ["Too many attempts, wait a minute"], "مرحباً": ["Hello"], "مرحبا، أريد التدرب على": ["Hello, I want to train on"], "أنت": ["You"], "الخصم": ["Enemy"], "⚙ الإعدادات": ["⚙ Settings"], "اللغة": ["Language"], "اللون": ["Color"]};
+let lang = "ar";
+Object.assign(T,{"⚔️ تمرين W-Tap": ["⚔️ W-Tap drill"], "اضغط «ضربة» ثم «W» ثم «ضربة»، بإيقاع ضربة كل 0.6 ثانية تقريباً. في الحاسوب: المسافة للضربة، وزر W.": ["Press Hit, then W, then Hit, about one hit every 0.6 s. On a computer: Space to hit, and the W key."], "ضربة": ["Hit"], "🎒 تبديل الأدوات": ["🎒 Hotbar switching"], "اضغط رقم خانة الأداة المطلوبة بأسرع ما يمكن (10 جولات). في الحاسوب: الأرقام 1 إلى 5.": ["Press the slot number of the requested item as fast as you can (10 rounds). On a computer: keys 1 to 5."], "🗿 تمرين الطوطم": ["🗿 Totem drill"], "عندما يظهر الطوطم اضغط عليه بأسرع ما يمكن (5 جولات).": ["When the totem appears, tap it as fast as you can (5 rounds)."], "ابدأ": ["Start"]});
+Object.assign(T,{"🧩 المودات": ["🧩 Mods"], "FPS والجمال والقوة": ["FPS, looks and utility"], "عمّ تبحث؟": ["What are you looking for?"], "⚡ FPS": ["⚡ FPS"], "🌄 الجمالية": ["🌄 Looks"], "💪 القوة": ["💪 Utility"], "☠️ Hack": ["☠️ Hack"], "أنت نوب! روح تدرّب، لا تستعمل الهاك 😄": ["You are a noob! Go train, do not use hacks 😄"], "ابدأ التدريب": ["Start training"], "تحميل من Modrinth": ["Get it on Modrinth"], "المودات لإصدار Java. ثبّت Fabric Loader و Fabric API أولاً، واختر ملفاً يطابق إصدار لعبتك. حمّل من المواقع الرسمية فقط، واقرأ قوانين السيرفر قبل استعمال أي مود.": ["These mods are for Java Edition. Install Fabric Loader and Fabric API first, and pick a file that matches your game version. Download only from official sites and read server rules before using any mod."], "يرفع عدد الإطارات بشكل كبير": ["Greatly increases frame rate"], "يحسّن أداء منطق اللعبة": ["Optimises game logic"], "يقلل استهلاك الذاكرة": ["Reduces memory use"], "لا يرسم ما لا تراه": ["Skips drawing what you cannot see"], "يسرّع رسم الواجهة والعناصر": ["Speeds up HUD and item rendering"], "يخفف الاستهلاك عندما تكون خارج اللعبة": ["Saves resources when the game is in the background"], "لتشغيل الشيدرز": ["Runs shaders"], "شيدر جميل للإضاءة والماء": ["Shader pack for lighting and water"], "زجاج ومكعبات متصلة الشكل": ["Connected textures"], "المشعل يضيء وهو في يدك": ["Held torches give light"], "طبقات السكن بشكل ثلاثي الأبعاد": ["3D skin layers"], "أوراق تتساقط من الأشجار": ["Leaves fall from trees"], "يوضح قيمة الأكل والتشبع": ["Shows food and saturation values"], "تقريب الرؤية": ["Zoom"], "لإدارة إعدادات المودات": ["Manage mod settings"], "ترتيب الحقيبة أسرع": ["Faster inventory handling"], "بحث في أزرار التحكم": ["Search your key binds"]});
+Object.assign(T,{"🕹️ تحسين التحكم": ["🕹️ Control training"], "تمارين التصويب والنقر": ["Aim and click drills"], "🎯 تمرين التصويب": ["🎯 Aim drill"], "اضغط على الأهداف بأسرع ما يمكن خلال 20 ثانية.": ["Hit as many targets as you can in 20 seconds."], "ابدأ التصويب": ["Start aiming"], "🖱️ سرعة النقر CPS": ["🖱️ Click speed (CPS)"], "اضغط على المربع بأسرع ما يمكن خلال 5 ثوانٍ.": ["Click the box as fast as you can for 5 seconds."], "اضغط هنا للبدء": ["Click here to start"], "💡 لتحكم أفضل": ["💡 For better control"], "ثبّت حساسية الفأرة ولا تغيّرها كل يوم.": ["Keep one mouse sensitivity and do not change it daily."], "ضع الأزرار المهمة قريبة من أصابعك.": ["Put important keys close to your fingers."], "تدرب 10 دقائق يومياً، فهذا أنفع من ساعات متباعدة.": ["Practise 10 minutes daily; it beats long rare sessions."], "أرح يدك إذا شعرت بألم.": ["Rest your hand if it hurts."]});
+Object.assign(T,{"📅 الأسبوع": ["📅 This week"], "الجدول والبطولة": ["Schedule and tournament"], "🎯 أفضل الإعدادات": ["🎯 Best settings"], "للاعبي PvP": ["For PvP players"], "💡 نصيحة اليوم": ["💡 Tip of the day"], "حسابي في Discord": ["My Discord"], "نسخ اسم Discord": ["Copy Discord name"], "تم النسخ": ["Copied"], "حدد الاسم وانسخه": ["Select the name and copy it"], "جدول الأسبوع": ["Weekly schedule"], "🏆 بطولة 1v1": ["🏆 1v1 tournament"], "سجّل في البطولة عبر واتساب": ["Register on WhatsApp"], "⭐ متدرب الأسبوع": ["⭐ Trainee of the week"], "لم يُعلن بعد": ["Not announced yet"], "🟢 المدرب متاح الآن": ["🟢 Coach available now"], "🔴 المدرب مشغول": ["🔴 Coach is busy"], "الأماكن المتبقية هذا الأسبوع:": ["Places left this week:"], "👑 إدارة الموقع": ["👑 Site management"], "الإعلان": ["Announcement"], "حالة المدرب": ["Coach status"], "لا تظهر": ["Hidden"], "متاح": ["Available"], "مشغول": ["Busy"], "الأماكن المتبقية": ["Places left"], "تفاصيل البطولة ونتائجها": ["Tournament details and results"], "نصيحة خاصة (اختياري)": ["Custom tip (optional)"], "حفظ ونشر": ["Save and publish"], "واجب لمتدرب": ["Homework for a trainee"], "ID المتدرب": ["Trainee ID"], "الواجب": ["Homework"], "حفظ الواجب": ["Save homework"], "📝 واجبك:": ["📝 Your homework:"], "تم الحفظ": ["Saved"], "تعذر تنفيذ العملية": ["That did not work"], "اكتب ID صحيحاً مثل SN-AB12CD34": ["Enter a valid ID like SN-AB12CD34"], "الشكل": ["Style"], "❄️ وضع الثلج": ["❄️ Snow mode"], "🌙 وضع الليل": ["🌙 Night mode"], "إيقاف / تشغيل الجزيئات": ["Particles on / off"], "إعدادات مقترحة، عدّلها حسب راحتك.": ["Suggested settings, adjust to your comfort."], "لا تضغط بعشوائية، انتظر امتلاء مؤشر الهجوم في إصدارات 1.9 وما بعدها.": ["Do not spam click: wait for the attack indicator on 1.9 and later."], "تحرك يميناً ويساراً أثناء القتال.": ["Strafe left and right while fighting."], "رتّب شريطك بنفس الشكل دائماً حتى تحفظه يدك.": ["Keep the same hotbar layout so your hand learns it."], "بعد الخسارة اسأل نفسك: ما الخطأ الذي تكرر؟": ["After a loss ask: which mistake repeated?"], "خذ استراحة قصيرة كل ساعة لعب.": ["Take a short break every hour of play."], "أبقِ المؤشر على مستوى رأس خصمك.": ["Keep your crosshair at your opponent's head height."], "احترم خصمك، فاللعب النظيف جزء من الاحتراف.": ["Respect your opponent: fair play is part of being pro."], "حساسية الفأرة: ابدأ بقيمة متوسطة وغيّرها قليلاً حتى يثبت تصويبك. FOV بين 90 و110. فعّل Raw Input إن وجد.": ["Mouse sensitivity: start in the middle and adjust slowly. FOV 90 to 110. Turn on Raw Input if available."], "1: السيف": ["1: sword"], "1: الفأس، 2: السيف، اليد الثانية: الدرع": ["1: axe, 2: sword, off hand: shield"], "1: السيف، 2: الفأس، 3: القوس، 4: دلو الماء، 5: دلو اللافا، 6: المكعبات، 7: التفاح الذهبي": ["1: sword, 2: axe, 3: bow, 4: water, 5: lava, 6: blocks, 7: golden apples"], "1: السيف، 2: لؤلؤة الإندر، 3 إلى 9: الجرعات": ["1: sword, 2: ender pearl, 3 to 9: potions"], "1: السيف، 2: الأوبسيديان، 3: الكريستال، 4: اللؤلؤة، 5: الطوطم، 6: التفاح الذهبي": ["1: sword, 2: obsidian, 3: crystals, 4: pearl, 5: totem, 6: golden apples"], "1: السيف، 2: الفأس، 3: الصولجان، 4: Wind Charge، 5: التفاح الذهبي": ["1: sword, 2: axe, 3: mace, 4: wind charge, 5: golden apples"], "1: السيف، 2: المكعبات، 3: المعول، 4: الفأس": ["1: sword, 2: blocks, 3: pickaxe, 4: axe"], "عام": ["General"]});
+Object.assign(T,{"اختر هذه الباقة":["Choose this package"],"مرحبا، أريد الاشتراك في باقة":["Hello, I want to join the package"],"دج":["DA"]});
+document.addEventListener("click", e => {
+  const c = e.target.closest?.("a.choose[data-pack]"); if(!c) return;
+  c.href = "https://wa.me/213655237409?text=" + encodeURIComponent(t("مرحبا، أريد الاشتراك في باقة") + " " + t(c.dataset.pack) + " (" + c.dataset.price + " " + t("دج") + ")");
+}, true);
+Object.assign(T,{"اختر حسابك": ["Choose your account"], "➕ إضافة حساب": ["➕ Add account"], "→ كل الحسابات": ["← All accounts"], "لحساب جديد: كلمة السر 8 خانات على الأقل، فيها حروف وأرقام. الحساب محفوظ على هذا الجهاز فقط، فلا تستعمل كلمة سر حساباتك المهمة.": ["New account: password of at least 8 characters with letters and numbers. The account is saved on this device only, so do not reuse an important password."], "كلمة السر ضعيفة: 8 خانات على الأقل مع حروف وأرقام": ["Weak password: at least 8 characters with letters and numbers"], "محاولات كثيرة، الحساب مقفل مؤقتاً": ["Too many attempts, the account is temporarily locked"], "تم تسجيل الخروج تلقائياً لحمايتك": ["Signed out automatically to protect you"]});
+Object.assign(T,{"باقة متكاملة من جميع النواحي: أعلّمك كيف تقوم بالمهارات، مع الفيديوهات اللازمة لتدريبك بشكل قوي، وأعلّمك داخل اللعبة حتى تحترف مهما كنت نوب. تشمل 5 أطوار.": ["A complete package: I teach you how to perform the skills, give you the videos you need for strong training, and coach you in game until you become a pro, even if you are a total beginner. Includes 5 modes."], "أشرح لك المهارات بالكلام وأنت تنفذها، مع فيديوهات إضافية. مناسبة إذا كانت لديك بعض الخبرة. تختار طورين.": ["I explain the skills and you carry them out, with extra videos. Suited to players with some experience. You choose 2 modes."], "أدربك وأعلّمك مهارات PvP في قتال 1v1. تختار طوراً واحداً.": ["I train you and teach you PvP skills in 1v1 fights. You choose 1 mode."]});
+Object.assign(T,{"ملفي":["My profile"],"تغيير الصورة":["Change picture"],"تم تغيير الصورة":["Picture changed"],"اختر ملف صورة صالحاً":["Choose a valid image file"]});
+Object.assign(T,{"طرق الدفع":["Payment methods"],"شحن رصيد موبيليس":["Mobilis credit recharge"],"شحن رصيد جازي":["Djezzy credit recharge"],"بريدي موب":["BaridiMob"],"تواصل معنا على الواتساب لتأكيد رقم الدفع قبل الإرسال.":["Contact us on WhatsApp to confirm the payment number before sending."]});
+Object.assign(T,{"فارمات":["Farms"],"أسعار التدريب":["Training prices"],"التدريب المكثف":["Intensive training"],"تدريب متوسط":["Medium training"],"تدريب عادي":["Basic training"],"300 دج":["300 DA"],"200 دج":["200 DA"],"100 دج":["100 DA"]});
+const t = x => lang === "ar" ? x : (T[x] ? T[x][0] : x);
+function translate(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for(let n = root.nodeType === 3 ? root : w.nextNode(); n; n = w.nextNode()){
+    if(n.data !== n.out) n.src = n.data;
+    const key = n.src.trim(); if(!T[key]) continue;
+    const next = n.src.replace(key, () => t(key));
+    n.out = next; if(n.data !== next) n.data = next;
+  }
+}
+new MutationObserver(list => { for(const r of list){ if(r.type === "characterData") translate(r.target); else r.addedNodes.forEach(translate); } }).observe(document.body, {subtree:true, childList:true, characterData:true});
+function setLang(v){
+  lang = ["ar","en"].includes(v) ? v : "ar"; $("lang").value = lang; put("localStorage","snowy-lang",lang);
+  document.querySelectorAll("main,.set").forEach(e => { e.style.direction = lang === "ar" ? "rtl" : "ltr"; e.lang = lang; });
+  translate(document.body); show();
+  const n = get("sessionStorage","snowy-session"); if(n) $("who").textContent = t("مرحباً") + " " + n;
+}
+let tones = ["#c084fc","#a855f7","#f0abfc","#ffffff"];
+function setColor(v){
+  if(!/^#[0-9a-f]{6}$/i.test(v)) v = "#a855f7";
+  $("color").value = v; put("localStorage","snowy-color",v);
+  document.documentElement.style.setProperty("--acc",v);
+  const mix = k => "#" + [1,3,5].map(i => Math.round(parseInt(v.slice(i,i+2),16)*(1-k)+255*k).toString(16).padStart(2,"0")).join("");
+  tones = [mix(.3), v, mix(.6), "#ffffff"];
+  dots.forEach((o,i) => o.c = tones[i%4]);
+  if(still) paint();
+}
+$("sw").innerHTML = ["#a855f7","#3b82f6","#06b6d4","#22c55e","#eab308","#f97316","#ef4444","#ec4899"].map(c => `<button type="button" style="background:${c}" data-c="${c}" aria-label="${c}"></button>`).join("");
+$("sw").addEventListener("click", e => { if(e.target.dataset.c) setColor(e.target.dataset.c); });
+$("color").addEventListener("input", e => setColor(e.target.value));
+$("lang").addEventListener("change", e => setLang(e.target.value));
+$("gear").addEventListener("click", () => { $("menu").hidden = !$("menu").hidden; $("gear").setAttribute("aria-expanded", String(!$("menu").hidden)); });
+setColor(get("localStorage","snowy-color") || "#a855f7");
+setLang(get("localStorage","snowy-lang") || "ar");
+const TIPS = ["لا تضغط بعشوائية، انتظر امتلاء مؤشر الهجوم في إصدارات 1.9 وما بعدها.", "تحرك يميناً ويساراً أثناء القتال.", "رتّب شريطك بنفس الشكل دائماً حتى تحفظه يدك.", "بعد الخسارة اسأل نفسك: ما الخطأ الذي تكرر؟", "خذ استراحة قصيرة كل ساعة لعب.", "أبقِ المؤشر على مستوى رأس خصمك.", "احترم خصمك، فاللعب النظيف جزء من الاحتراف."];
+let info = {}, homework = {};
+function drawInfo(){
+  const text = v => typeof v === "string" ? v.trim() : "";
+  const line = (id,v) => { const e = $(id); e.hidden = !v; e.textContent = v; };
+  line("ann", text(info.ann) ? "📢 " + text(info.ann) : "");
+  line("stat", info.stat === "on" ? t("🟢 المدرب متاح الآن") : info.stat === "off" ? t("🔴 المدرب مشغول") : "");
+  $("seats").hidden = !Number.isInteger(info.seats); $("seatn").textContent = Number.isInteger(info.seats) ? String(info.seats) : "";
+  for(const k of ["plan","cup","star"]) $(k).textContent = text(info[k]) || t("لم يُعلن بعد");
+  $("tip").textContent = text(info.tip) || t(TIPS[Math.floor((Date.now() + 3600000) / 86400000) % TIPS.length]);
+  const pid = $("pid") ? $("pid").textContent.replace("ID: ","").toUpperCase() : "";
+  let hw = $("myhw");
+  if(!hw && $("pid")){ hw = document.createElement("p"); hw.id = "myhw"; hw.className = "pre"; $("pid").after(hw); }
+  if(hw) hw.textContent = homework[pid] ? t("📝 واجبك:") + " " + homework[pid] : "";
+}
+$("lang").addEventListener("change", drawInfo);
+if($("pid")) new MutationObserver(drawInfo).observe($("pid"), {childList:true, characterData:true, subtree:true});
+drawInfo();
+$("dcopy").addEventListener("click", () => {
+  const fail = () => { getSelection().selectAllChildren($("disc")); $("dmsg").textContent = "حدد الاسم وانسخه"; };
+  try { navigator.clipboard.writeText("snowcraftvx").then(() => $("dmsg").textContent = "تم النسخ", fail); } catch(e) { fail(); }
+});
+$("snowmode").addEventListener("click", () => setColor("#38bdf8"));
+$("nightmode").addEventListener("click", () => setColor("#6d28d9"));
+$("fx").hidden = get("localStorage","snowy-fx") === "off";
+$("fxbtn").addEventListener("click", () => { $("fx").hidden = !$("fx").hidden; put("localStorage","snowy-fx",$("fx").hidden ? "off" : "on"); });
+(async () => {
+  if(!window.claude?.use) return;
+  const db = await window.claude.use("db"), user = await window.claude.use("user");
+  if(!db) return;
+  const owner = (await user?.isOwner()) === true;
+  $("siteadmin").hidden = !owner;
+  let filled = false;
+  db.doc("site/info").onSnapshot(snap => {
+    info = snap.exists ? snap.data() : {}; drawInfo();
+    if(!filled && !snap.metadata.fromCache){
+      filled = true; $("f-save").disabled = false;
+      for(const k of ["ann","stat","plan","cup","star","tip"]) $("f-" + k).value = String(info[k] || "");
+      $("f-seats").value = Number.isInteger(info.seats) ? info.seats : "";
+    }
+  }, () => { $("f-msg").textContent = "تعذر تنفيذ العملية"; });
+  db.collection("hw").onSnapshot(snap => { homework = {}; snap.docs.forEach(d => homework[d.id] = String(d.data().text || "")); drawInfo(); }, () => {});
+  const run = async (btn,msg,job) => { $(btn).disabled = true; try { await job(); $(msg).textContent = "تم الحفظ"; } catch(e) { $(msg).textContent = "تعذر تنفيذ العملية"; } $(btn).disabled = false; };
+  $("f-save").addEventListener("click", () => {
+    const next = {}; for(const k of ["ann","stat","plan","cup","star","tip"]) next[k] = $("f-" + k).value.trim();
+    const n = $("f-seats").value; next.seats = n === "" ? null : Math.max(0, Math.min(999, Math.floor(Number(n))));
+    run("f-save","f-msg",() => db.doc("site/info").set(next));
+  });
+  $("h-save").addEventListener("click", () => {
+    const id = $("h-id").value.trim().toUpperCase(), text = $("h-text").value.trim();
+    if(!/^SN-[A-Z0-9]{4,12}$/.test(id)) return $("h-msg").textContent = "اكتب ID صحيحاً مثل SN-AB12CD34";
+    run("h-save","h-msg",() => text ? db.doc("hw/" + id).set({text}) : db.doc("hw/" + id).delete());
+  });
+})();
+// تمارين التحكم: التصويب وسرعة النقر، وأفضل نتيجة تُحفظ على هذا الجهاز
+const best = k => Number(get("localStorage","snowy-best-" + k)) || 0;
+const word = (ar,en) => lang === "ar" ? ar : en;
+let aim = null, clicks = null;
+const aimText = (hits,left) => $("ascore").textContent = (left === null ? "" : word("الوقت: ","Time: ") + left + " · ") + word("الإصابات: ","Hits: ") + hits + " · " + word("الأفضل: ","Best: ") + best("aim");
+function moveTarget(){ const a = $("arena"), g = $("target"); g.style.left = Math.random() * (a.clientWidth - 52) + "px"; g.style.top = Math.random() * (a.clientHeight - 52) + "px"; }
+function stopAim(done){
+  if(!aim) return;
+  clearInterval(aim.timer); const hits = aim.hits; aim = null; $("target").hidden = true; $("astart").disabled = false;
+  if(done && hits > best("aim")) put("localStorage","snowy-best-aim",String(hits));
+  aimText(hits,null);
+}
+$("astart").addEventListener("click", () => {
+  const end = Date.now() + 20000; $("astart").disabled = true; $("target").hidden = false; moveTarget();
+  aim = {hits:0, timer:setInterval(() => { const left = Math.max(0, Math.ceil((end - Date.now())/1000)); aimText(aim.hits,left); if(!left) stopAim(true); }, 200)};
+  aimText(0,20);
+});
+$("target").addEventListener("pointerdown", e => { e.preventDefault(); if(!aim) return; aim.hits++; moveTarget(); });
+$("target").addEventListener("keydown", e => { if(e.key === "Enter" && !e.repeat && aim){ e.preventDefault(); aim.hits++; moveTarget(); } });
+const cpsIdle = () => { $("cps").textContent = t("اضغط هنا للبدء"); };
+function stopCps(){ if(!clicks) return; clearTimeout(clicks.timer); clicks = null; cpsIdle(); }
+let rest = 0;
+$("cps").addEventListener("pointerdown", () => {
+  if(Date.now() < rest) return;
+  if(!clicks) clicks = {n:0, timer:setTimeout(() => {
+    const v = Math.round(clicks.n / 5 * 10) / 10; clicks = null; rest = Date.now() + 1500;
+    if(v > best("cps")) put("localStorage","snowy-best-cps",String(v));
+    $("cscore").textContent = "CPS: " + v + " · " + word("الأفضل: ","Best: ") + best("cps"); cpsIdle();
+  }, 5000)};
+  clicks.n++; $("cps").textContent = String(clicks.n);
+});
+addEventListener("hashchange", () => { if(location.hash !== "#control"){ stopAim(false); stopCps(); } });
+$("lang").addEventListener("change", () => { stopAim(false); stopCps(); cpsIdle(); aimText(0,null); $("cscore").textContent = ""; });
+aimText(0,null);
+document.querySelectorAll(".modb").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".modb").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll(".modg").forEach(g => g.hidden = g.id !== "mod-" + b.dataset.m);
+  $("mod-" + b.dataset.m).scrollIntoView({behavior:"smooth", block:"start"});
+}));
+// تمرين W-Tap: ضربة ناجحة إذا أعدت ضغط W وكان الفاصل قريباً من 0.6 ثانية
+let wt = {n:0, good:0, last:0, w:false};
+function wHit(){
+  const now = performance.now();
+  if(!wt.last || now - wt.last > 2500){ wt = {n:0, good:0, last:now, w:false}; $("wscore").textContent = word("ابدأ الإيقاع...","Keep the rhythm..."); return; }
+  const gap = now - wt.last; wt.last = now; wt.n++;
+  const note = !wt.w ? word("نسيت W","You missed W") : gap < 500 ? word("سريع جداً","Too fast") : gap > 750 ? word("بطيء","Too slow") : word("ممتاز ✔","Great ✔");
+  if(wt.w && gap >= 500 && gap <= 750) wt.good++;
+  wt.w = false;
+  $("wscore").textContent = note + " · " + Math.round(gap) + " ms · " + wt.good + "/" + wt.n;
+  if(wt.n === 10){
+    if(wt.good > best("wtap")) put("localStorage","snowy-best-wtap",String(wt.good));
+    $("wscore").textContent = word("النتيجة: ","Score: ") + wt.good + "/10 · " + word("الأفضل: ","Best: ") + best("wtap"); wt.last = 0;
+  }
+}
+const wTap = () => { wt.w = true; };
+// تمرين تبديل الأدوات
+const ITEMS = [["السيف","Sword"],["الفأس","Axe"],["القوس","Bow"],["دلو الماء","Water bucket"],["التفاحة","Apple"]];
+let sd = null;
+function sNext(){ let n; do n = Math.floor(Math.random()*5); while(n === sd.want); sd.want = n; $("want").textContent = word(ITEMS[n][0],ITEMS[n][1]); }
+function sPress(n){
+  if(!sd) return;
+  if(n - 1 !== sd.want){ sd.miss++; $("sscore").textContent = word("خطأ ✖","Wrong ✖"); return; }
+  sd.done++; $("sscore").textContent = sd.done + "/10";
+  if(sd.done < 10) return sNext();
+  const v = Math.round((performance.now() - sd.start)/100 + sd.miss*5)/10;
+  if(!best("swap") || v < best("swap")) put("localStorage","snowy-best-swap",String(v));
+  $("sscore").textContent = word("الزمن: ","Time: ") + v + " s · " + word("الأخطاء: ","Misses: ") + sd.miss + " · " + word("الأفضل: ","Best: ") + best("swap") + " s";
+  sd = null; $("want").textContent = "—"; $("sstart").disabled = false;
+}
+$("sstart").addEventListener("click", () => { sd = {want:-1, done:0, miss:0, start:performance.now()}; $("sstart").disabled = true; $("sscore").textContent = "0/10"; sNext(); });
+// تمرين الطوطم
+const cells = [...document.querySelectorAll(".tcell")];
+let td = null;
+function tWait(){ td.at = -1; td.timer = setTimeout(() => { td.at = Math.floor(Math.random()*9); cells[td.at].textContent = "🗿"; td.shown = performance.now(); }, 700 + Math.random()*1800); }
+function tStop(){ if(td) clearTimeout(td.timer); td = null; cells.forEach(c => c.textContent = ""); $("tstart").disabled = false; }
+cells.forEach((c,i) => c.addEventListener("pointerdown", () => {
+  if(!td) return;
+  if(td.at !== i){ $("tscore").textContent = word("انتظر الطوطم واضغط عليه","Wait for the totem and tap it"); return; }
+  td.times.push(performance.now() - td.shown); c.textContent = "";
+  $("tscore").textContent = td.times.length + "/5 · " + Math.round(td.times.at(-1)) + " ms";
+  if(td.times.length < 5) return tWait();
+  const v = Math.round(td.times.reduce((a,b) => a+b)/5);
+  if(!best("totem") || v < best("totem")) put("localStorage","snowy-best-totem",String(v));
+  $("tscore").textContent = word("المعدل: ","Average: ") + v + " ms · " + word("الأفضل: ","Best: ") + best("totem") + " ms"; tStop();
+}));
+$("tstart").addEventListener("click", () => { td = {times:[]}; $("tstart").disabled = true; $("tscore").textContent = word("استعد...","Get ready..."); tWait(); });
+$("whit").addEventListener("pointerdown", wHit); $("wkey").addEventListener("pointerdown", wTap);
+for(const [id,fn] of [["whit",wHit],["wkey",wTap]]) $(id).addEventListener("keydown", e => { if(e.key === "Enter" && !e.repeat) fn(); });
+document.querySelectorAll(".sw-key").forEach(b => b.addEventListener("click", () => sPress(Number(b.dataset.n))));
+addEventListener("keydown", e => {
+  if($("controlpage").hidden || $("site").hidden || e.repeat || e.target.closest?.("input,textarea,select")) return;
+  if(e.code === "Space"){ e.preventDefault(); wHit(); }
+  else if(e.code === "KeyW") wTap();
+  else if(/^(Digit|Numpad)[1-5]$/.test(e.code)) sPress(Number(e.code.slice(-1)));
+});
+function stopDrills(){ sd = null; $("sstart").disabled = false; $("want").textContent = "—"; wt.last = 0; tStop(); $("wscore").textContent = $("sscore").textContent = $("tscore").textContent = ""; }
+addEventListener("hashchange", () => { if(location.hash !== "#control") stopDrills(); });
+$("lang").addEventListener("change", stopDrills);
+$("addacc").addEventListener("click", () => { showForm(); $("user").focus(); });
+$("allacc").addEventListener("click", showAccounts);
+// خروج تلقائي بعد 10 دقائق بدون نشاط
+let lastUse = Date.now();
+for(const ev of ["pointerdown","keydown","scroll","touchstart"]) addEventListener(ev, () => lastUse = Date.now(), {passive:true});
+setInterval(() => { if(!$("site").hidden && Date.now() - lastUse > 600000){ $("logout").click(); setTimeout(() => $("msg").textContent = "تم تسجيل الخروج تلقائياً لحمايتك", 300); } }, 15000);
+</script>
+
+<style>.soc{margin:0 0 12px;padding:14px}.soc summary{cursor:pointer;font-weight:900;color:var(--ice)}.soc .copy{margin-top:8px}.posts{max-height:320px;overflow:auto}.post{display:grid;gap:6px;text-align:start;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;overflow-wrap:anywhere}.chk{display:flex;gap:8px;align-items:center}.chk input{width:auto}</style>
+</body>
+</html>
