@@ -6,6 +6,7 @@
 <style>body{margin:0}[hidden]{display:none!important}.soc{margin:0 0 12px;padding:14px}.soc summary{cursor:pointer;font-weight:900;color:var(--ice)}.soc h3{text-align:center}
 .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ice);display:block;margin:12px auto}
 .avatar.mini{width:36px;height:36px;margin:0;border-width:2px}
+#board ol{list-style:none;padding:0;margin:0}#board li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 label.pick{display:inline-block;margin:8px 0}.sr{position:absolute;width:1px;height:1px;opacity:0}label.pick:focus-within{outline:3px solid var(--ice)}
 .prices li{flex-wrap:wrap}
 .prices li p{flex-basis:100%;margin:0;color:var(--mute);font-weight:400;font-size:.95rem;line-height:1.8;text-align:start}
@@ -37,6 +38,16 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border
 #wkey,#whit{touch-action:manipulation;user-select:none;min-height:80px;margin:0}
 </style>
 <title>Snowy التدريب</title>
+<meta name="description" content="تدرّب على أطوار PvP في ماين كرافت بأسعار رمزية: مهارات وتمارين وتحدي التصويب">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snowy التدريب ❄️">
+<meta property="og:description" content="تدرّب على أطوار PvP في ماين كرافت بأسعار رمزية: مهارات وتمارين وتحدي التصويب">
+<meta property="og:url" content="https://snow22113-hue.github.io/Snowy-trading/">
+<meta property="og:image" content="https://snow22113-hue.github.io/Snowy-trading/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7c3aed">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap">
 <style>
@@ -528,6 +539,7 @@ function stopAim(done){
   clearInterval(aim.timer); const hits = aim.hits; aim = null; $("target").hidden = true; $("astart").disabled = false;
   if(done && hits > best("aim")) put("localStorage","snowy-best-aim",String(hits));
   aimText(hits,null);
+  if(done) document.dispatchEvent(new CustomEvent("snowy-aim",{detail:hits}));
 }
 $("astart").addEventListener("click", () => {
   const end = Date.now() + 20000; $("astart").disabled = true; $("target").hidden = false; moveTarget();

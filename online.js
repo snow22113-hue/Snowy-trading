@@ -3,7 +3,7 @@
   if(typeof FIREBASE_CONFIG === "undefined" || !FIREBASE_CONFIG) return;
   const $ = id => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  Object.assign(T, {"🚫 محظور":["🚫 Banned"],"هذا الحساب محظور":["This account is banned"],"ابحث بالاسم":["Search by name"],"عدد الأعضاء:":["Members:"],"شات الإدارة":["Admin chat"],"أدمن":["Admin"],"الكتابة للإدارة فقط.":["Only admins can write."],"ملفي":["My profile"],"دردشة المشتركين":["Subscribers chat"],"الأعضاء":["Members"],"حفظ":["Save"],"إرسال":["Send"],"حذف":["Delete"],"نبذة عني":["About me"],"مشترك":["Subscribed"],"غير مشترك":["Not subscribed"],"👑 أونر":["👑 Owner"],"عضو":["Member"],"ابحث بالـ ID":["Search by ID"],"بحث":["Search"],"لا يوجد عضو بهذا الـ ID":["No member with this ID"],"الكتابة للمشتركين فقط. تواصل معنا للاشتراك.":["Only subscribers can write. Contact us to subscribe."],"تم الحفظ":["Saved"],"تعذر تنفيذ العملية":["That did not work"]});
+  Object.assign(T, {"🏆 أفضل النتائج":["🏆 Leaderboard"],"تعذر حفظ النتيجة":["Could not save your score"],"لا توجد نتائج بعد. ابدأ التصويب!":["No scores yet. Start aiming!"],"اللوحة غير مفعّلة بعد":["Leaderboard is not enabled yet"],"🚫 محظور":["🚫 Banned"],"هذا الحساب محظور":["This account is banned"],"ابحث بالاسم":["Search by name"],"عدد الأعضاء:":["Members:"],"شات الإدارة":["Admin chat"],"أدمن":["Admin"],"الكتابة للإدارة فقط.":["Only admins can write."],"ملفي":["My profile"],"دردشة المشتركين":["Subscribers chat"],"الأعضاء":["Members"],"حفظ":["Save"],"إرسال":["Send"],"حذف":["Delete"],"نبذة عني":["About me"],"مشترك":["Subscribed"],"غير مشترك":["Not subscribed"],"👑 أونر":["👑 Owner"],"عضو":["Member"],"ابحث بالـ ID":["Search by ID"],"بحث":["Search"],"لا يوجد عضو بهذا الـ ID":["No member with this ID"],"الكتابة للمشتركين فقط. تواصل معنا للاشتراك.":["Only subscribers can write. Contact us to subscribe."],"تم الحفظ":["Saved"],"تعذر تنفيذ العملية":["That did not work"]});
 
   // أوقف الدخول المحلي واستبدله بالدخول عبر الخادم
   enter(null); $("myprof").remove();
@@ -101,7 +101,31 @@
       if(owner) row.append(el("button", {className:"copy", textContent:"حذف", onclick:() => d.ref.delete().catch(() => {})}));
       return row;
     }));
-    const drawPosts = () => { draw(list, posts); draw(aList, notes); };
+    // لوحة أفضل النتائج في تمرين التصويب
+    const board = el("div", {id:"board"}), bList = el("ol"), bMsg = el("p", {className:"note"});
+    board.append(el("h3", {textContent:"🏆 أفضل النتائج"}), bList, bMsg);
+    $("astart").after(board);
+    let scores = [];
+    const drawBoard = () => {
+      const top = scores.map(d => ({d, hits:d.data().hits, who:people[d.id]})).filter(r => r.who && r.who.ban !== true).sort((a,b) => b.hits - a.hits).slice(0,10);
+      bList.replaceChildren(...top.map((r,i) => {
+        const row = el("li", {className:"post"}, el("img", {className:"avatar mini", alt:"", src:safePic(r.who.av)}), el("b", {textContent:`${["🥇","🥈","🥉"][i] || i + 1 + "."} ${r.who.name}`}), el("span", {textContent:`🎯 ${r.hits}`}));
+        if(owner) row.append(el("button", {className:"copy", textContent:"حذف", onclick:() => r.d.ref.delete().catch(() => {})}));
+        return row;
+      }));
+    };
+    const onAim = async e => {
+      const hits = e.detail; if(!(hits >= 1 && hits <= 100)) return;
+      try {
+        const doc = db.collection("scores").doc(user.uid), cur = await doc.get();
+        if(cur.exists && cur.data().hits >= hits) return;
+        await doc.set({hits, at:firebase.firestore.FieldValue.serverTimestamp()});
+        bMsg.textContent = "تم الحفظ";
+      } catch(err) { bMsg.textContent = "تعذر حفظ النتيجة"; }
+    };
+    document.addEventListener("snowy-aim", onAim);
+    stops.push(() => { document.removeEventListener("snowy-aim", onAim); board.remove(); });
+    const drawPosts = () => { draw(list, posts); draw(aList, notes); drawBoard(); };
 
     const members = el("div"), total = el("b"), filter = el("input", {placeholder:"ابحث بالاسم"});
     const applyFilter = () => { const v = filter.value.trim().toLowerCase(); for(const [id,c] of Object.entries(cards)){ const m = people[id]; c.hidden = !!v && !(m && (m.name + " " + m.pid).toLowerCase().includes(v)); } };
@@ -131,6 +155,7 @@
       }
       applyFilter(); drawPosts();
     }, fail));
+    stops.push(db.collection("scores").orderBy("hits","desc").limit(30).onSnapshot(s => { scores = s.docs; bMsg.textContent = s.docs.length ? "" : "لا توجد نتائج بعد. ابدأ التصويب!"; drawBoard(); }, () => { bMsg.textContent = "اللوحة غير مفعّلة بعد"; }));
     stops.push(db.collection("adminchat").orderBy("at","desc").limit(50).onSnapshot(s => { notes = s.docs; drawPosts(); }, fail));
     stops.push(db.collection("posts").orderBy("at","desc").limit(50).onSnapshot(s => { posts = s.docs; drawPosts(); }, fail));
   });
