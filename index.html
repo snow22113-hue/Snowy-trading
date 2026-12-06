@@ -182,6 +182,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff
 footer.foot{margin-top:30px;padding:20px 0 6px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.95rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* لمسة جذب */
+.logo{display:block;margin:6px auto 0;color:#fff;filter:drop-shadow(0 0 14px var(--acc)) drop-shadow(0 0 34px color-mix(in srgb,var(--acc) 60%,transparent));animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 28%,transparent),rgba(236,72,153,.08) 60%,transparent),var(--card2);border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 0 40px color-mix(in srgb,var(--acc) 22%,transparent)}
+.hero::before{content:"❄";position:absolute;inset-inline-end:-18px;top:-26px;font-size:150px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none}
+.hero p{position:relative;font-size:1.15rem;font-weight:600}
+.cta .copy{background:#fff;color:#2a0a52;box-shadow:0 6px 22px rgba(255,255,255,.22)}
+.mode{background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--acc)) 14%,transparent),transparent 70%),var(--card2)}
+.mode b{font-size:1.35rem}
+.prices li:first-child::before{content:"الأكثر شمولاً";display:inline-block;margin-bottom:6px;padding:2px 12px;border-radius:999px;background:linear-gradient(120deg,#fbbf24,#f97316);color:#2a1300;font-weight:900;font-size:.8rem}
+#promo{border-color:#22c55e;background:linear-gradient(180deg,rgba(34,197,94,.14),transparent),var(--card)}
+.panel{backdrop-filter:blur(6px)}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+</style>
 </head>
 <body>
 <div class="loader" role="status">
@@ -203,7 +218,7 @@ footer.foot{margin-top:30px;padding:20px 0 6px;border-top:1px solid var(--line);
   </div>
 </div>
 <main id="auth">
-  <h1><span>Snowy</span> التدريب <small class="ver" dir="ltr">Beta 1.0.1</small></h1>
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" width="84" height="84"><g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M26 10l6 6 6-6M26 54l6-6 6 6M6 26l8 2-2 8M58 38l-8-2 2-8M6 38l8-2-2-8M58 26l-8 2 2 8"/></g></svg><h1><span>Snowy</span> التدريب <small class="ver" dir="ltr">Beta 1.0.1</small></h1>
   <p class="sub">سجّل الدخول للمتابعة</p>
   <p class="note" id="about" lang="en">Snowy Training: Minecraft PvP training in Arabic. Sword, Axe, UHC, Pot, Crystal, Mace, SMP, Sumo and BedFight. Training Minecraft with skills, drills and an aim challenge.</p>
   <div class="panel">
@@ -230,7 +245,7 @@ footer.foot{margin-top:30px;padding:20px 0 6px;border-top:1px solid var(--line);
     <label class="copy pick" for="picfile">تغيير الصورة</label><input class="sr" id="picfile" type="file" accept="image/*">
     <p class="note" id="pmsg" aria-live="polite"></p></details>
   <section id="cats">
-    <h1><span>Snowy</span> التدريب <small class="ver" dir="ltr">Beta 1.0.1</small></h1>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" width="84" height="84"><g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M26 10l6 6 6-6M26 54l6-6 6 6M6 26l8 2-2 8M58 38l-8-2 2-8M6 38l8-2-2-8M58 26l-8 2 2 8"/></g></svg><h1><span>Snowy</span> التدريب <small class="ver" dir="ltr">Beta 1.0.1</small></h1>
     <p class="sub">ماذا تريد أن تتعلم؟</p>
     <p class="banner" id="ann" hidden></p><p class="banner" id="stat" hidden></p><p class="banner" id="seats" hidden><span>الأماكن المتبقية هذا الأسبوع:</span> <b id="seatn"></b></p>
     <div class="tip"><b>💡 نصيحة اليوم</b><p id="tip"></p></div>
@@ -346,7 +361,7 @@ function scene(code,id,label){
   return `<svg viewBox="0 -18 300 140" role="img" aria-label="رسم يوضح ${label}" text-anchor="middle" direction="rtl"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10243a"/></marker></defs><rect x="0" y="-18" width="300" height="140" fill="#a9d8f5"/><g shape-rendering="crispEdges">${GROUND}</g>${g}</svg>`;
 }
 const $ = id => document.getElementById(id);
-const CATS = [["pvp", "PvP", "أطوار القتال", []]];
+const CATS = [["pvp", "⚔️ PvP", "أطوار القتال", []]];
 const card = (h,n,d) => `<a class="mode" href="#${h}"><b>${n}</b><small>${d}</small></a>`;
 $("catgrid").innerHTML = CATS.map(c => card("cat-"+c[0], c[1], c[2])).join("") + card("control","🕹️ تحسين التحكم","تمارين التصويب والنقر") + card("mods","🧩 المودات","FPS والجمال والقوة") + card("week","📅 الأسبوع","الجدول والبطولة") + card("setup","🎯 أفضل الإعدادات","للاعبي PvP") + `<div class="mode soon"><b>فارمات</b><small><bdi>soon...</bdi></small></div>`;
 function show(){
