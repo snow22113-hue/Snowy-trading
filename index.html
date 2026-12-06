@@ -36,6 +36,27 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border
 .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:auto;direction:ltr}.grid9 .slot{min-height:80px;font-size:2rem}
 .want{font-size:1.6rem;font-weight:900;margin:8px 0}
 #wkey,#whit{touch-action:manipulation;user-select:none;min-height:80px;margin:0}
+/* لمسة احترافية */
+:root{--g1:#9333ea;--g2:#db2777}
+main{max-width:820px}
+h1{letter-spacing:-.5px;text-shadow:0 0 40px rgba(168,85,247,.45)}
+.hero{text-align:center;margin:6px 0 22px}.hero p{margin:6px auto 14px;max-width:34em;color:var(--mute)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0;padding:0;list-style:none}
+.badges li{background:rgba(147,51,234,.16);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.9rem}
+.panel{border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.28)}
+.mode{border-radius:14px;border-width:1px;border-bottom-width:4px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.mode:hover,.mode:focus-visible{transform:translateY(-3px);border-color:var(--ice);box-shadow:0 10px 26px rgba(147,51,234,.35)}
+.copy,a.choose,button.num{background-image:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;border:0;border-radius:12px;box-shadow:0 4px 16px rgba(147,51,234,.35);transition:transform .12s,filter .12s}
+.copy:hover,a.choose:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.copy:disabled{filter:grayscale(.7);opacity:.6;transform:none}
+a.choose{font-weight:900}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:start}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;margin-inline-end:8px;border-radius:50%;background:linear-gradient(120deg,var(--g1),var(--g2));font-weight:900}
+.faq details{border-top:1px solid var(--line);padding:10px 0;text-align:start}.faq summary{cursor:pointer;font-weight:900;color:var(--ice)}.faq p{margin:8px 0 0;color:var(--mute)}
+footer.foot{margin-top:28px;padding:18px 0 4px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.9rem}footer.foot a{color:var(--ice)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <title>Snowy Training | تدريب ماين كرافت PvP</title>
 <meta name="description" content="Snowy Training: Minecraft PvP training in Arabic. Learn skills for Sword, Axe, UHC, Pot, Crystal, Mace, SMP, Sumo and BedFight. تدريب ماين كرافت PvP بأسعار رمزية.">
@@ -183,13 +204,25 @@ input[type=color]{height:48px;padding:4px;cursor:pointer}
     <p class="sub">ماذا تريد أن تتعلم؟</p>
     <p class="banner" id="ann" hidden></p><p class="banner" id="stat" hidden></p><p class="banner" id="seats" hidden><span>الأماكن المتبقية هذا الأسبوع:</span> <b id="seatn"></b></p>
     <div class="tip"><b>💡 نصيحة اليوم</b><p id="tip"></p></div>
+    <div class="hero"><p>تدريب عملي على أطوار PvP في ماين كرافت: مهارات مشروحة وتمارين وتحدّيات، بأسعار رمزية وبالعربية.</p>
+      <ul class="badges"><li>⚔️ 9 أطوار</li><li>🎯 تمارين تحكم</li><li>🏆 لوحة نتائج</li><li>💬 دعم عبر واتساب</li></ul></div>
     <div class="grid" id="catgrid"></div>
     <div class="panel soc" id="promo"><h3>🎁 جرّب قبل أن تشتري</h3><p id="offer" class="score" hidden></p>
       <a class="choose" id="trial" target="_blank" rel="noopener" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9">اطلب حصة تجريبية</a></div>
     <div class="panel soc" id="reviews" hidden><h3>⭐ آراء المتدربين</h3><div id="rlist"></div></div>
     <div class="prices"><h3>أسعار التدريب</h3><ul><li><span>التدريب المكثف</span><b><bdi>300 دج</bdi></b><p>باقة متكاملة من جميع النواحي: أعلّمك كيف تقوم بالمهارات، مع الفيديوهات اللازمة لتدريبك بشكل قوي، وأعلّمك داخل اللعبة حتى تحترف مهما كنت نوب. تشمل 5 أطوار.</p><a class="choose" target="_blank" rel="noopener" data-pack="التدريب المكثف" data-price="300" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D9%83%D8%AB%D9%81%20%28300%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li><li><span>تدريب متوسط</span><b><bdi>200 دج</bdi></b><p>أشرح لك المهارات بالكلام وأنت تنفذها، مع فيديوهات إضافية. مناسبة إذا كانت لديك بعض الخبرة. تختار طورين.</p><a class="choose" target="_blank" rel="noopener" data-pack="تدريب متوسط" data-price="200" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%AA%D9%88%D8%B3%D8%B7%20%28200%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li><li><span>تدريب عادي</span><b><bdi>100 دج</bdi></b><p>أدربك وأعلّمك مهارات PvP في قتال 1v1. تختار طوراً واحداً.</p><a class="choose" target="_blank" rel="noopener" data-pack="تدريب عادي" data-price="100" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%B9%D8%A7%D8%AF%D9%8A%20%28100%20%D8%AF%D8%AC%29">اختر هذه الباقة</a></li></ul></div>
 <div class="prices pay"><h3>طرق الدفع</h3><ul><li><span>شحن رصيد موبيليس</span><b><bdi>Mobilis</bdi></b></li><li><span>شحن رصيد جازي</span><b><bdi>Djezzy</bdi></b></li><li><span>بريدي موب</span><b><bdi>BaridiMob</bdi></b></li></ul><p class="note">تواصل معنا على الواتساب لتأكيد رقم الدفع قبل الإرسال.</p></div>
-  <div class="panel soc"><h3>حسابي في Discord</h3><p><bdi id="disc">snowcraftvx</bdi></p><button class="copy" id="dcopy" type="button">نسخ اسم Discord</button><p class="note" id="dmsg" aria-live="polite"></p></div>
+  <div class="panel soc" id="how"><h3>كيف يعمل التدريب؟</h3><ol class="steps"><li>اختر الباقة التي تناسبك من الأسعار.</li><li>ادفع بإحدى الطرق المتاحة وراسلنا على واتساب.</li><li>نحدّد معك الموعد ونبدأ التدريب داخل اللعبة.</li></ol></div>
+    <div class="panel soc faq" id="faq"><h3>أسئلة شائعة</h3>
+      <details><summary>ما الفرق بين الباقات؟</summary><p>كل باقة تختلف في عدد الأطوار ونوع التدريب. التفاصيل مكتوبة تحت كل سعر في قسم الأسعار.</p></details>
+      <details><summary>كيف أدفع؟</summary><p>بشحن رصيد موبيليس أو جازي، أو عبر بريدي موب. تواصل معنا على واتساب أولاً لنعطيك تفاصيل الدفع.</p></details>
+      <details><summary>هل أستطيع تجربة التدريب قبل الاشتراك؟</summary><p>نعم، اضغط «اطلب حصة تجريبية» وراسلنا على واتساب.</p></details>
+      <details><summary>أنا صغير السن، هل أستطيع الاشتراك؟</summary><p>نعم، لكن الدفع يكون بعلم ولي أمرك.</p></details>
+      <details><summary>ماذا لو دفعت لرقم خاطئ؟</summary><p>لسنا مسؤولين عن شحن رصيد لرقم خاطئ، فتأكد من الرقم قبل الشحن وراسلنا أولاً.</p></details></div>
+    <details class="panel soc faq" id="legal"><summary>الشروط والخصوصية</summary>
+      <details><summary>شروط الاستخدام</summary><p>الموقع للتدريب والتعلّم فقط. يُمنع استعمال الهاك أو الغش، ويُمنع التنمّر والسبام والإساءة. نحتفظ بحق حظر الحساب المخالف. الدفع يكون بعلم ولي الأمر لمن هم دون 18.</p></details>
+      <details><summary>سياسة الخصوصية</summary><p>عند التسجيل نحفظ اسم حسابك ونبذتك وصورتك ونتيجتك في التصويب لعرضها داخل الموقع. كلمة السر تُدار بخدمة تسجيل الدخول من Google ولا نراها. لا نطلب بريدك ولا رقم هاتفك ولا بياناتك البنكية. لا تنشر معلوماتك الشخصية في الدردشة.</p></details></details>
+    <div class="panel soc"><h3>حسابي في Discord</h3><p><bdi id="disc">snowcraftvx</bdi></p><button class="copy" id="dcopy" type="button">نسخ اسم Discord</button><p class="note" id="dmsg" aria-live="polite"></p></div>
     <details class="panel soc" id="siteadmin" hidden><summary>👑 إدارة الموقع</summary>
       <label for="f-ann">الإعلان</label><input id="f-ann" maxlength="200">
       <label for="f-stat">حالة المدرب</label><select id="f-stat"><option value="">لا تظهر</option><option value="on">متاح</option><option value="off">مشغول</option></select>
@@ -202,6 +235,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer}
       <h3>واجب لمتدرب</h3><label for="h-id">ID المتدرب</label><input id="h-id" maxlength="20" dir="ltr" placeholder="SN-"><label for="h-text">الواجب</label><input id="h-text" maxlength="300">
       <button class="copy" id="h-save" type="button">حفظ الواجب</button><p class="note" id="h-msg" aria-live="polite"></p></details>
   </section>
+  <footer class="foot">❄️ Snowy التدريب · ماين كرافت PvP · Discord: <bdi>snowcraftvx</bdi></footer>
   <section id="controlpage" hidden><a class="back" href="#">→ رجوع إلى الأقسام</a>
     <div class="panel soc"><h3>🎯 تمرين التصويب</h3><p>اضغط على الأهداف بأسرع ما يمكن خلال 20 ثانية.</p>
       <p class="score" id="ascore" aria-live="polite"></p><div id="arena"><button type="button" id="target" aria-label="الهدف" hidden></button></div>
