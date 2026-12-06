@@ -57,6 +57,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .faq details{border-top:1px solid var(--line);padding:10px 0;text-align:start}.faq summary{cursor:pointer;font-weight:900;color:var(--ice)}.faq p{margin:8px 0 0;color:var(--mute)}
 footer.foot{margin-top:28px;padding:18px 0 4px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.9rem}footer.foot a{color:var(--ice)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* تحسين الشكل 2 */
+.ver{display:inline-block;vertical-align:middle;margin-inline-start:8px;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:900;letter-spacing:.5px;color:#fff;background:linear-gradient(120deg,var(--g1),var(--g2));box-shadow:0 0 18px rgba(219,39,119,.45);-webkit-text-fill-color:#fff;text-shadow:none}
+body{background:radial-gradient(900px 500px at 50% -10%,rgba(147,51,234,.35),transparent 70%),var(--bg) fixed}
+#cats h1 span,#auth h1 span{background:linear-gradient(120deg,#e9d5ff,#c084fc 45%,#f472b6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero{background:linear-gradient(160deg,rgba(147,51,234,.22),rgba(219,39,119,.1));border:1px solid var(--line);border-radius:22px;padding:18px 14px}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),var(--card);border:1px solid var(--line)}
+.prices h3,#how h3,#faq h3,#promo h3,#reviews h3{display:flex;align-items:center;justify-content:center;gap:10px}
+.prices h3::before,.prices h3::after{content:"";height:2px;width:34px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ice))}.prices h3::after{transform:scaleX(-1)}
+.prices li{border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.mode b{font-size:1.15rem}
+.mode{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),var(--card)}
+input,select,textarea{border-radius:12px}
+input:focus,textarea:focus,select:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(192,132,252,.25)}
+#offer{background:rgba(219,39,119,.14);border:1px solid rgba(219,39,119,.5);border-radius:12px;padding:8px 12px;color:#fff}
+footer.foot{background:linear-gradient(180deg,transparent,rgba(147,51,234,.12));border-radius:0 0 18px 18px}
 </style>
 <title>Snowy Training | تدريب ماين كرافت PvP</title>
 <meta name="description" content="Snowy Training: Minecraft PvP training in Arabic. Learn skills for Sword, Axe, UHC, Pot, Crystal, Mace, SMP, Sumo and BedFight. تدريب ماين كرافت PvP بأسعار رمزية.">
@@ -173,7 +189,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer}
   </div>
 </div>
 <main id="auth">
-  <h1><span>Snowy</span> التدريب</h1>
+  <h1><span>Snowy</span> التدريب <small class="ver" dir="ltr">Beta 1.0.1</small></h1>
   <p class="sub">سجّل الدخول للمتابعة</p>
   <p class="note" id="about" lang="en">Snowy Training: Minecraft PvP training in Arabic. Sword, Axe, UHC, Pot, Crystal, Mace, SMP, Sumo and BedFight. Training Minecraft with skills, drills and an aim challenge.</p>
   <div class="panel">
@@ -200,7 +216,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer}
     <label class="copy pick" for="picfile">تغيير الصورة</label><input class="sr" id="picfile" type="file" accept="image/*">
     <p class="note" id="pmsg" aria-live="polite"></p></details>
   <section id="cats">
-    <h1><span>Snowy</span> التدريب</h1>
+    <h1><span>Snowy</span> التدريب <small class="ver" dir="ltr">Beta 1.0.1</small></h1>
     <p class="sub">ماذا تريد أن تتعلم؟</p>
     <p class="banner" id="ann" hidden></p><p class="banner" id="stat" hidden></p><p class="banner" id="seats" hidden><span>الأماكن المتبقية هذا الأسبوع:</span> <b id="seatn"></b></p>
     <div class="tip"><b>💡 نصيحة اليوم</b><p id="tip"></p></div>
@@ -235,7 +251,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer}
       <h3>واجب لمتدرب</h3><label for="h-id">ID المتدرب</label><input id="h-id" maxlength="20" dir="ltr" placeholder="SN-"><label for="h-text">الواجب</label><input id="h-text" maxlength="300">
       <button class="copy" id="h-save" type="button">حفظ الواجب</button><p class="note" id="h-msg" aria-live="polite"></p></details>
   </section>
-  <footer class="foot">❄️ Snowy التدريب · ماين كرافت PvP · Discord: <bdi>snowcraftvx</bdi></footer>
+  <footer class="foot">❄️ Snowy التدريب <bdi>Beta 1.0.1</bdi> · ماين كرافت PvP · Discord: <bdi>snowcraftvx</bdi></footer>
   <section id="controlpage" hidden><a class="back" href="#">→ رجوع إلى الأقسام</a>
     <div class="panel soc"><h3>🎯 تمرين التصويب</h3><p>اضغط على الأهداف بأسرع ما يمكن خلال 20 ثانية.</p>
       <p class="score" id="ascore" aria-live="polite"></p><div id="arena"><button type="button" id="target" aria-label="الهدف" hidden></button></div>
