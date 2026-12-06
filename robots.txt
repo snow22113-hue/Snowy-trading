@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://snow22113-hue.github.io/Snowy-trading/sitemap.xml
