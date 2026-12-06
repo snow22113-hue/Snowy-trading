@@ -3,7 +3,7 @@
   if(typeof FIREBASE_CONFIG === "undefined" || !FIREBASE_CONFIG) return;
   const $ = id => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  Object.assign(T, {"🏆 أفضل النتائج":["🏆 Leaderboard"],"تعذر حفظ النتيجة":["Could not save your score"],"لا توجد نتائج بعد. ابدأ التصويب!":["No scores yet. Start aiming!"],"اللوحة غير مفعّلة بعد":["Leaderboard is not enabled yet"],"🚫 محظور":["🚫 Banned"],"هذا الحساب محظور":["This account is banned"],"ابحث بالاسم":["Search by name"],"عدد الأعضاء:":["Members:"],"شات الإدارة":["Admin chat"],"أدمن":["Admin"],"الكتابة للإدارة فقط.":["Only admins can write."],"ملفي":["My profile"],"دردشة المشتركين":["Subscribers chat"],"الأعضاء":["Members"],"حفظ":["Save"],"إرسال":["Send"],"حذف":["Delete"],"نبذة عني":["About me"],"مشترك":["Subscribed"],"غير مشترك":["Not subscribed"],"👑 أونر":["👑 Owner"],"عضو":["Member"],"ابحث بالـ ID":["Search by ID"],"بحث":["Search"],"لا يوجد عضو بهذا الـ ID":["No member with this ID"],"الكتابة للمشتركين فقط. تواصل معنا للاشتراك.":["Only subscribers can write. Contact us to subscribe."],"تم الحفظ":["Saved"],"تعذر تنفيذ العملية":["That did not work"]});
+  Object.assign(T, {"🎁 جرّب قبل أن تشتري":["🎁 Try before you buy"],"اطلب حصة تجريبية":["Request a trial session"],"⭐ آراء المتدربين":["⭐ Trainee reviews"],"إدارة العرض والآراء":["Manage offer and reviews"],"نص العرض":["Offer text"],"الأماكن المتبقية":["Spots left"],"إضافة رأي":["Add review"],"اسم المتدرب":["Trainee name"],"نص الرأي":["Review text"],"🏆 أفضل النتائج":["🏆 Leaderboard"],"تعذر حفظ النتيجة":["Could not save your score"],"لا توجد نتائج بعد. ابدأ التصويب!":["No scores yet. Start aiming!"],"اللوحة غير مفعّلة بعد":["Leaderboard is not enabled yet"],"🚫 محظور":["🚫 Banned"],"هذا الحساب محظور":["This account is banned"],"ابحث بالاسم":["Search by name"],"عدد الأعضاء:":["Members:"],"شات الإدارة":["Admin chat"],"أدمن":["Admin"],"الكتابة للإدارة فقط.":["Only admins can write."],"ملفي":["My profile"],"دردشة المشتركين":["Subscribers chat"],"الأعضاء":["Members"],"حفظ":["Save"],"إرسال":["Send"],"حذف":["Delete"],"نبذة عني":["About me"],"مشترك":["Subscribed"],"غير مشترك":["Not subscribed"],"👑 أونر":["👑 Owner"],"عضو":["Member"],"ابحث بالـ ID":["Search by ID"],"بحث":["Search"],"لا يوجد عضو بهذا الـ ID":["No member with this ID"],"الكتابة للمشتركين فقط. تواصل معنا للاشتراك.":["Only subscribers can write. Contact us to subscribe."],"تم الحفظ":["Saved"],"تعذر تنفيذ العملية":["That did not work"]});
 
   // أوقف الدخول المحلي واستبدله بالدخول عبر الخادم
   enter(null); $("myprof").remove();
@@ -125,6 +125,27 @@
     };
     document.addEventListener("snowy-aim", onAim);
     stops.push(() => { document.removeEventListener("snowy-aim", onAim); board.remove(); });
+    // العرض المحدود وآراء المتدربين
+    const offer = $("offer"), rl = $("rlist");
+    stops.push(db.collection("site").doc("info").onSnapshot(d => {
+      const v = d.exists ? d.data() : null;
+      offer.hidden = !(v && v.text);
+      if(v && v.text) offer.textContent = `🔥 ${v.text}` + (v.left > 0 ? ` · بقي ${v.left} أماكن` : v.left === 0 ? " · اكتملت الأماكن" : "");
+    }, () => {}));
+    stops.push(db.collection("reviews").orderBy("at","desc").limit(20).onSnapshot(s => {
+      $("reviews").hidden = s.empty;
+      rl.replaceChildren(...s.docs.map(d => { const r = d.data(), row = el("div", {className:"post"}, el("b", {textContent:r.name}), el("span", {textContent:`“${r.text}”`}));
+        if(owner) row.append(el("button", {className:"copy", textContent:"حذف", onclick:() => d.ref.delete().catch(() => {})}));
+        return row; }));
+    }, () => {}));
+    if(owner){
+      const ot = el("input", {maxLength:80}), ol = el("input", {type:"number", min:0, max:999}), rn = el("input", {maxLength:24}), rt = el("input", {maxLength:200}), m = el("p", {className:"note"});
+      const go = async p => { try { await p; m.textContent = "تم الحفظ"; } catch(e) { m.textContent = "تعذر تنفيذ العملية"; } };
+      box.append(section("إدارة العرض والآراء", el("label", {textContent:"نص العرض"}), ot, el("label", {textContent:"الأماكن المتبقية"}), ol,
+        el("button", {className:"copy", textContent:"حفظ", onclick:() => go(db.collection("site").doc("info").set({text:ot.value.trim(), left:ol.value === "" ? -1 : Math.max(0, Math.min(999, Math.floor(Number(ol.value))))}))}),
+        el("label", {textContent:"اسم المتدرب"}), rn, el("label", {textContent:"نص الرأي"}), rt,
+        el("button", {className:"copy", textContent:"إضافة رأي", onclick:async () => { if(!rn.value.trim() || !rt.value.trim()) return; await go(db.collection("reviews").add({name:rn.value.trim(), text:rt.value.trim(), at:firebase.firestore.FieldValue.serverTimestamp()})); rn.value = rt.value = ""; }}), m));
+    }
     const drawPosts = () => { draw(list, posts); draw(aList, notes); drawBoard(); };
 
     const members = el("div"), total = el("b"), filter = el("input", {placeholder:"ابحث بالاسم"});
