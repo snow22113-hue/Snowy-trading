@@ -19,6 +19,8 @@
     firebase.initializeApp(FIREBASE_CONFIG);
   } catch(e) { return say("تعذر الاتصال بالخادم، أعد تحميل الصفحة"); }
   const auth = firebase.auth(), db = firebase.firestore();
+  // لا نحفظ الدخول: عند إعادة تحميل الصفحة يطلب الحساب من جديد
+  try { await auth.setPersistence(firebase.auth.Auth.Persistence.NONE); await auth.signOut(); } catch(e) {}
   btn.disabled = false;
 
   async function sign(){
