@@ -246,6 +246,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer}
     </div>
   </section>
 </main>
+<script src="firebase-config.js"></script>
 <script>
 const PHONE = "0655237409";
 const MODES = [
@@ -410,7 +411,8 @@ $("login").addEventListener("click", auth);
 for(const i of ["user","pass"]) $(i).addEventListener("keydown", e => { if(e.key === "Enter") auth(); });
 $("eye").addEventListener("click", () => { const hide = $("pass").type === "text"; $("pass").type = hide ? "password" : "text"; $("eye").textContent = hide ? "إظهار كلمة السر" : "إخفاء كلمة السر"; });
 $("logout").addEventListener("click", () => { location.hash = ""; enter(null); });
-enter(get("sessionStorage","snowy-session"));
+// مع Firebase لا نعيد الدخول من الذاكرة أبداً: لا دخول بدون حساب
+enter(typeof FIREBASE_CONFIG !== "undefined" && FIREBASE_CONFIG ? null : get("sessionStorage","snowy-session"));
 const fx = $("fx"), cx = fx.getContext("2d");
 let W, H;
 function size(){ const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; fx.width = W*d; fx.height = H*d; cx.setTransform(d,0,0,d,0,0); }
@@ -639,7 +641,6 @@ setInterval(() => { if(!$("site").hidden && Date.now() - lastUse > 600000){ $("l
 </script>
 
 <style>.soc{margin:0 0 12px;padding:14px}.soc summary{cursor:pointer;font-weight:900;color:var(--ice)}.soc .copy{margin-top:8px}.posts{max-height:320px;overflow:auto}.post{display:grid;gap:6px;text-align:start;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;overflow-wrap:anywhere}.chk{display:flex;gap:8px;align-items:center}.chk input{width:auto}</style>
-<script src="firebase-config.js"></script>
 <script src="online.js"></script>
 </body>
 </html>
