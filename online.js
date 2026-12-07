@@ -3,7 +3,7 @@
   if(typeof FIREBASE_CONFIG === "undefined" || !FIREBASE_CONFIG) return;
   const $ = id => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  Object.assign(T, {"🎁 جرّب قبل أن تشتري":["🎁 Try before you buy"],"اطلب حصة تجريبية":["Request a trial session"],"⭐ آراء المتدربين":["⭐ Trainee reviews"],"إدارة العرض والآراء":["Manage offer and reviews"],"نص العرض":["Offer text"],"الأماكن المتبقية":["Spots left"],"إضافة رأي":["Add review"],"اسم المتدرب":["Trainee name"],"نص الرأي":["Review text"],"🏆 أفضل النتائج":["🏆 Leaderboard"],"تعذر حفظ النتيجة":["Could not save your score"],"لا توجد نتائج بعد. ابدأ التصويب!":["No scores yet. Start aiming!"],"اللوحة غير مفعّلة بعد":["Leaderboard is not enabled yet"],"🚫 محظور":["🚫 Banned"],"هذا الحساب محظور":["This account is banned"],"ابحث بالاسم":["Search by name"],"عدد الأعضاء:":["Members:"],"شات الإدارة":["Admin chat"],"أدمن":["Admin"],"الكتابة للإدارة فقط.":["Only admins can write."],"ملفي":["My profile"],"دردشة المشتركين":["Subscribers chat"],"الأعضاء":["Members"],"حفظ":["Save"],"إرسال":["Send"],"حذف":["Delete"],"نبذة عني":["About me"],"مشترك":["Subscribed"],"غير مشترك":["Not subscribed"],"👑 أونر":["👑 Owner"],"عضو":["Member"],"ابحث بالـ ID":["Search by ID"],"بحث":["Search"],"لا يوجد عضو بهذا الـ ID":["No member with this ID"],"الكتابة للمشتركين فقط. تواصل معنا للاشتراك.":["Only subscribers can write. Contact us to subscribe."],"تم الحفظ":["Saved"],"تعذر تنفيذ العملية":["That did not work"]});
+  Object.assign(T, {"🏆 بطولة مجانية 1v1":["🏆 Free 1v1 tournament"],"إدارة البطولة":["Manage tournament"],"التسجيل مجاني، والفائز يحصل على حصة تدريب مجانية 🎁":["Free to join, and the winner gets a free training session 🎁"],"تفاصيل البطولة":["Tournament details"],"اسم الفائز":["Winner's name"],"🎉 الفائز بالبطولة:":["🎉 Tournament winner:"],"يحصل على حصة تدريب مجانية 🎁":["gets a free training session 🎁"],"الباقة":["Package"],"بدون باقة":["No package"],"اختر الباقة التي دفعها":["Choose the package he paid for"],"🎁 جرّب قبل أن تشتري":["🎁 Try before you buy"],"اطلب حصة تجريبية":["Request a trial session"],"⭐ آراء المتدربين":["⭐ Trainee reviews"],"إدارة العرض والآراء":["Manage offer and reviews"],"نص العرض":["Offer text"],"الأماكن المتبقية":["Spots left"],"إضافة رأي":["Add review"],"اسم المتدرب":["Trainee name"],"نص الرأي":["Review text"],"🏆 أفضل النتائج":["🏆 Leaderboard"],"تعذر حفظ النتيجة":["Could not save your score"],"لا توجد نتائج بعد. ابدأ التصويب!":["No scores yet. Start aiming!"],"اللوحة غير مفعّلة بعد":["Leaderboard is not enabled yet"],"🚫 محظور":["🚫 Banned"],"هذا الحساب محظور":["This account is banned"],"ابحث بالاسم":["Search by name"],"عدد الأعضاء:":["Members:"],"شات الإدارة":["Admin chat"],"أدمن":["Admin"],"الكتابة للإدارة فقط.":["Only admins can write."],"ملفي":["My profile"],"دردشة المشتركين":["Subscribers chat"],"الأعضاء":["Members"],"حفظ":["Save"],"إرسال":["Send"],"حذف":["Delete"],"نبذة عني":["About me"],"مشترك":["Subscribed"],"غير مشترك":["Not subscribed"],"👑 أونر":["👑 Owner"],"عضو":["Member"],"ابحث بالـ ID":["Search by ID"],"بحث":["Search"],"لا يوجد عضو بهذا الـ ID":["No member with this ID"],"الكتابة للمشتركين فقط. تواصل معنا للاشتراك.":["Only subscribers can write. Contact us to subscribe."],"تم الحفظ":["Saved"],"تعذر تنفيذ العملية":["That did not work"]});
 
   // أوقف الدخول المحلي واستبدله بالدخول عبر الخادم
   enter(null); $("myprof").remove();
@@ -133,6 +133,9 @@
       const v = d.exists ? d.data() : null;
       offer.hidden = !(v && v.text);
       if(v && v.text) offer.textContent = `🔥 ${v.text}` + (v.left > 0 ? ` · بقي ${v.left} أماكن` : v.left === 0 ? " · اكتملت الأماكن" : "");
+      $("cup").textContent = (v && v.cup && v.cup.trim()) || t("لم يُعلن بعد");
+      $("cupwin").hidden = !(v && v.winner && v.winner.trim());
+      if(v && v.winner && v.winner.trim()) $("cupwin").textContent = t("🎉 الفائز بالبطولة:") + " " + v.winner.trim() + " — " + t("يحصل على حصة تدريب مجانية 🎁");
     }, () => {}));
     stops.push(db.collection("reviews").orderBy("at","desc").limit(20).onSnapshot(s => {
       $("reviews").hidden = s.empty;
@@ -140,6 +143,16 @@
         if(owner) row.append(el("button", {className:"copy", textContent:"حذف", onclick:() => d.ref.delete().catch(() => {})}));
         return row; }));
     }, () => {}));
+    if(owner){
+      const ct = el("textarea", {rows:3, maxLength:300}), cw = el("input", {maxLength:40}), cm = el("p", {className:"note"});
+      const cgo = async p => { try { await p; cm.textContent = "تم الحفظ"; } catch(e) { cm.textContent = "تعذر تنفيذ العملية"; } };
+      box.append(section("إدارة البطولة", el("label", {textContent:"تفاصيل البطولة"}), ct, el("label", {textContent:"اسم الفائز"}), cw,
+        el("button", {className:"copy", textContent:"حفظ", onclick:() => cgo(db.collection("site").doc("info").set({cup:ct.value.trim(), winner:cw.value.trim()}, {merge:true}))}), cm));
+      stops.push(db.collection("site").doc("info").onSnapshot(d => {
+        const v = d.exists ? d.data() : {};
+        if(document.activeElement !== ct) ct.value = v.cup || ""; if(document.activeElement !== cw) cw.value = v.winner || "";
+      }, () => {}));
+    }
     if(owner){
       const ot = el("input", {maxLength:80}), ol = el("input", {type:"number", min:0, max:999}), rn = el("input", {maxLength:24}), rt = el("input", {maxLength:200}), m = el("p", {className:"note"});
       const go = async p => { try { await p; m.textContent = "تم الحفظ"; } catch(e) { m.textContent = "تعذر تنفيذ العملية"; } };
@@ -163,7 +176,7 @@
       total.textContent = String(snap.docs.length);
       if(me){
         name.textContent = me.name; pic.src = safePic(me.av); pid.textContent = "ID: " + me.pid;
-        role.textContent = owner ? "👑 أونر" : me.adm ? "أدمن" : me.sub ? "مشترك" : "غير مشترك";
+        role.textContent = owner ? "👑 أونر" : me.adm ? "أدمن" : me.sub ? "مشترك" + (me.pack ? " · " + me.pack : "") : "غير مشترك";
         if(document.activeElement !== bio) bio.value = me.bio;
         const boss = owner || me.adm === true; aText.disabled = aSend.disabled = !boss; aWarn.textContent = boss ? "" : "الكتابة للإدارة فقط.";
         const can = owner || me.sub; text.disabled = send.disabled = !can;
@@ -171,9 +184,9 @@
       }
       if(owner) for(const [id, m] of Object.entries(people)){
         if(cards[id]) continue; // لا نعيد رسم البطاقة حتى لا يضيع ما يكتبه الأونر
-        const n = el("input", {value:m.name, maxLength:24}), b = el("input", {value:m.bio, maxLength:200}), s = el("input", {type:"checkbox", checked:m.sub}), a = el("input", {type:"checkbox", checked:m.adm === true}), x = el("input", {type:"checkbox", checked:m.ban === true, disabled:id === user.uid}), res = el("span");
-        cards[id] = el("div", {className:"post"}, el("img", {className:"avatar mini", alt:"", src:safePic(m.av)}), el("b", {textContent:`${m.name} · ${m.pid}`}), n, b, el("label", {className:"chk"}, s, el("span", {textContent:"مشترك"})), el("label", {className:"chk"}, a, el("span", {textContent:"أدمن"})), el("label", {className:"chk"}, x, el("span", {textContent:"🚫 محظور"})),
-          el("button", {className:"copy", textContent:"حفظ", onclick:async () => { try { await db.collection("users").doc(id).update({name:n.value.trim() || m.name, bio:b.value, sub:s.checked, adm:a.checked, ban:x.checked}); res.textContent = "تم الحفظ"; } catch(e) { res.textContent = "تعذر تنفيذ العملية"; } }}), res);
+        const n = el("input", {value:m.name, maxLength:24}), b = el("input", {value:m.bio, maxLength:200}), s = el("input", {type:"checkbox", checked:m.sub}), pk = el("select", {}, ...["", "التدريب المكثف", "تدريب متوسط", "تدريب عادي"].map(v => el("option", {value:v, textContent:v || "بدون باقة", selected:v === (m.pack || "")}))), a = el("input", {type:"checkbox", checked:m.adm === true}), x = el("input", {type:"checkbox", checked:m.ban === true, disabled:id === user.uid}), res = el("span");
+        cards[id] = el("div", {className:"post"}, el("img", {className:"avatar mini", alt:"", src:safePic(m.av)}), el("b", {textContent:`${m.name} · ${m.pid}`}), n, b, el("label", {className:"chk"}, s, el("span", {textContent:"مشترك"})), el("label", {textContent:"الباقة"}), pk, el("label", {className:"chk"}, a, el("span", {textContent:"أدمن"})), el("label", {className:"chk"}, x, el("span", {textContent:"🚫 محظور"})),
+          el("button", {className:"copy", textContent:"حفظ", onclick:async () => { if(s.checked && !pk.value){ res.textContent = "اختر الباقة التي دفعها"; return; } try { await db.collection("users").doc(id).update({name:n.value.trim() || m.name, bio:b.value, sub:s.checked, pack:s.checked ? pk.value : "", adm:a.checked, ban:x.checked}); res.textContent = "تم الحفظ"; } catch(e) { res.textContent = "تعذر تنفيذ العملية"; } }}), res);
         members.append(cards[id]);
       }
       applyFilter(); drawPosts();
