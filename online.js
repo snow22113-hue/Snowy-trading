@@ -157,7 +157,7 @@
       const ot = el("input", {maxLength:80}), ol = el("input", {type:"number", min:0, max:999}), rn = el("input", {maxLength:24}), rt = el("input", {maxLength:200}), m = el("p", {className:"note"});
       const go = async p => { try { await p; m.textContent = "تم الحفظ"; } catch(e) { m.textContent = "تعذر تنفيذ العملية"; } };
       box.append(section("إدارة العرض والآراء", el("label", {textContent:"نص العرض"}), ot, el("label", {textContent:"الأماكن المتبقية"}), ol,
-        el("button", {className:"copy", textContent:"حفظ", onclick:() => go(db.collection("site").doc("info").set({text:ot.value.trim(), left:ol.value === "" ? -1 : Math.max(0, Math.min(999, Math.floor(Number(ol.value))))}))}),
+        el("button", {className:"copy", textContent:"حفظ", onclick:() => go(db.collection("site").doc("info").set({text:ot.value.trim(), left:ol.value === "" ? -1 : Math.max(0, Math.min(999, Math.floor(Number(ol.value))))}, {merge:true}))}),
         el("label", {textContent:"اسم المتدرب"}), rn, el("label", {textContent:"نص الرأي"}), rt,
         el("button", {className:"copy", textContent:"إضافة رأي", onclick:async () => { if(!rn.value.trim() || !rt.value.trim()) return; await go(db.collection("reviews").add({name:rn.value.trim(), text:rt.value.trim(), at:firebase.firestore.FieldValue.serverTimestamp()})); rn.value = rt.value = ""; }}), m));
     }
