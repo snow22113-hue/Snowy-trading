@@ -52,7 +52,7 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border
 <meta name="theme-color" content="#7c3aed">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Snowy Training", "alternateName": ["Snowy التدريب", "Snowy Minecraft Training"], "url": "https://snow22113-hue.github.io/Snowy-trading/", "inLanguage": ["ar", "en"], "description": "Minecraft PvP training in Arabic"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&family=Reem+Kufi:wght@500;700&display=swap">
 <style>
 /* layout: centered column, grid of mode slabs; each mode is its own hash view */
 :root{--foe:#ff8a8a;--bg:#12081f;--card:#1f1135;--fg:#f4ecff;--mute:#bfa9dd;--ice:#c084fc;--line:#46286f;--wa:#2fd17c;--wafg:#04210f;color-scheme:dark}
@@ -197,6 +197,93 @@ footer.foot{margin-top:30px;padding:20px 0 6px;border-top:1px solid var(--line);
 .panel{backdrop-filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){.logo{animation:none}}
 </style>
+<style id="frost">
+/* Frost Arena: ice-cold ink, user accent as the only warm light, cut-corner shapes */
+:root{--bg:#050913;--card:#0b1426;--card2:#0f1b33;--line:#1f3157;--fg:#eef6ff;--mute:#9fb2d1;--gold:#ffd166;--wa:#22c55e;--wafg:#04210f;
+--ice:color-mix(in srgb,var(--acc) 30%,#d9f2ff);--edge:color-mix(in srgb,var(--acc) 38%,#243a66);
+--hd:"Reem Kufi",Cairo,Tahoma,sans-serif;--r:6px 20px 6px 20px;--r2:4px 14px 4px 14px}
+html{background:var(--bg)}
+body{font-family:Cairo,Tahoma,sans-serif;font-size:17px;line-height:1.75;color:var(--fg);
+background:radial-gradient(700px 380px at 50% -8%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%),radial-gradient(520px 520px at 105% 42%,rgba(120,210,255,.07),transparent 70%),linear-gradient(180deg,#07101f,var(--bg) 45%);background-attachment:fixed}
+main{max-width:860px}
+
+/* title lockup */
+.logo{width:66px;height:66px;margin:2px auto 0}
+h1{font-family:var(--hd);font-weight:700;font-size:clamp(2.6rem,12vw,4.9rem);line-height:1.12;margin:6px 0 4px;text-shadow:none;
+background:linear-gradient(180deg,#fff 12%,var(--ice) 62%,color-mix(in srgb,var(--acc) 65%,#fff));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+filter:drop-shadow(0 6px 26px color-mix(in srgb,var(--acc) 50%,transparent))}
+h1 span{background:none;color:inherit;-webkit-text-fill-color:transparent}
+.ver{display:block;width:fit-content;margin:8px auto 0;font-family:Cairo,sans-serif;background:rgba(255,255,255,.06);border:1px solid var(--edge);color:var(--ice);-webkit-text-fill-color:var(--ice)}
+.sub{font-size:1.1rem;color:var(--mute);margin:6px 0 22px}
+
+/* shapes */
+.panel{border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 42%),var(--card);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 34px rgba(0,0,0,.35);padding:20px 18px;backdrop-filter:none}
+.panel h3,.prices h3{font-family:var(--hd);font-weight:700;font-size:1.35rem;color:#fff;text-align:center;margin:0 0 14px}
+.panel h2{font-family:var(--hd)}
+.tip{margin:18px 0 0;border-radius:var(--r);border:1px dashed var(--edge);background:rgba(255,255,255,.02);padding:12px 16px;text-align:center}
+.banner,#offer{border-radius:var(--r2)}
+
+/* buttons */
+.copy,button.num{font-family:var(--hd);background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#38bdf8));color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);border:0;border-radius:var(--r2);font-weight:700;font-size:1.05rem;min-height:48px;box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 32%,transparent)}
+a.choose{font-family:var(--hd);background:linear-gradient(135deg,#34d399,#22c55e);color:var(--wafg);border-radius:var(--r2);font-weight:700;font-size:1.1rem;padding:13px;box-shadow:0 8px 22px rgba(34,197,94,.28);text-shadow:none}
+.cta{max-width:540px}
+.cta a{order:-1}
+.cta .copy{background:rgba(255,255,255,.04);color:#fff;border:1px solid var(--edge);box-shadow:none;text-shadow:none}
+#gear,.copy.mb{min-height:40px;padding:4px 14px;font-size:.95rem;background:rgba(255,255,255,.05);border:1px solid var(--edge);box-shadow:none;text-shadow:none}
+.back{display:inline-block;margin:0 0 6px;padding:6px 16px;border:1px solid var(--edge);border-radius:999px;color:var(--ice);font-family:var(--hd);font-weight:700;text-decoration:none}
+.bar{padding:6px 0 12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.bar .copy{min-height:40px;padding:4px 14px;font-size:.95rem;background:rgba(255,255,255,.05);border:1px solid var(--edge);box-shadow:none;text-shadow:none}
+
+/* hero */
+.hero{border-radius:6px 26px 6px 26px;padding:26px 16px 22px;margin:16px 0 22px;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 30%,transparent),transparent 62%),var(--card2);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 50px color-mix(in srgb,var(--acc) 18%,transparent)}
+.hero p{font-size:1.2rem;font-weight:600;line-height:1.8;margin:0 auto 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px;padding:0;list-style:none}
+.chips li{padding:3px 12px;border:1px solid var(--edge);border-radius:999px;font-size:.88rem;color:var(--ice);background:rgba(255,255,255,.04)}
+
+/* mode tiles */
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.mode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;min-height:136px;padding:16px 14px 18px;border-radius:var(--r);border:1px solid var(--edge);border-bottom:0;
+background:linear-gradient(160deg,color-mix(in srgb,var(--c,var(--acc)) 16%,transparent),transparent 65%),var(--card);box-shadow:inset 0 -4px 0 var(--c,var(--acc)),inset 0 1px 0 rgba(255,255,255,.06)}
+.mode:hover,.mode:focus-visible{transform:translateY(-3px);box-shadow:inset 0 -4px 0 var(--c,var(--acc)),0 14px 30px color-mix(in srgb,var(--c,var(--acc)) 28%,transparent)}
+.mode .ic{display:grid;place-items:center;width:46px;height:46px;margin-bottom:8px;font-style:normal;font-size:1.55rem;border-radius:var(--r2);background:color-mix(in srgb,var(--c,var(--acc)) 24%,var(--card2));border:1px solid color-mix(in srgb,var(--c,var(--acc)) 50%,transparent)}
+.mode b{font-family:var(--hd);font-weight:700;font-size:1.2rem;line-height:1.3;color:#fff;margin:0}
+.mode small{color:var(--mute);font-size:.9rem;line-height:1.5}
+.mode::after{content:"\2039";position:absolute;inset-inline-end:12px;top:12px;color:var(--c,var(--acc));font-size:1.7rem;line-height:1}
+.mode.plain{min-height:96px;justify-content:center;padding-top:14px}
+.mode.soon{opacity:.55;border-style:dashed;border-bottom:1px dashed var(--edge);box-shadow:none}
+.mode.soon::after{content:none}
+
+/* prices */
+.prices{margin-top:28px}
+.prices ul{gap:16px}
+.prices li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:20px 16px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--edge);box-shadow:none}
+.prices li span{flex:1;font-family:var(--hd);font-weight:700;font-size:1.3rem;color:#fff}
+.prices li b{font-family:var(--hd);font-weight:700;font-size:1.7rem;line-height:1;color:var(--gold);background:none;padding:0;border-radius:0}
+.prices li p{margin:4px 0 8px}
+.prices:not(.pay) li:first-child{border-color:var(--acc);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),var(--card);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent),0 16px 40px color-mix(in srgb,var(--acc) 24%,transparent)}
+.prices:not(.pay) li:first-child::before{content:"الأكثر شمولاً";position:absolute;top:-13px;inset-inline-start:14px;margin:0;padding:1px 12px;border-radius:999px;background:var(--gold);color:#2a1a00;font-weight:900;font-size:.8rem;line-height:1.7}
+.prices.pay li:first-child{border-color:var(--edge);box-shadow:none}
+.prices.pay li:first-child::before{content:none}
+.prices.pay ul{grid-template-columns:repeat(3,1fr);gap:10px}
+.prices.pay li{flex-direction:column;align-items:center;text-align:center;padding:14px 8px;gap:4px}
+.prices.pay li span{flex:none;font-family:Cairo,sans-serif;font-weight:600;font-size:.9rem;color:var(--mute);line-height:1.4}
+.prices.pay li b{order:-1;font-size:1.15rem;color:var(--ice)}
+
+/* sections */
+#promo{border-color:rgba(34,197,94,.55);background:linear-gradient(160deg,rgba(34,197,94,.16),transparent 70%),var(--card)}
+.steps{grid-template-columns:1fr;gap:4px}
+.steps li{display:flex;align-items:center;gap:12px;padding:10px 0;background:none;border:0;border-radius:0}
+.steps li::before{flex:none;margin:0;font-family:var(--hd);color:#fff;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#38bdf8));box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+.faq summary,.soc summary{font-family:var(--hd);font-weight:700;color:var(--ice)}
+#social summary{font-family:var(--hd)}
+footer.foot{border-top:1px solid var(--line)}
+
+/* forms and sign-in */
+input,select,textarea{background:#060c19;border:1px solid var(--edge);border-radius:var(--r2);color:#fff}
+#about{direction:ltr;text-align:center;font-size:.85rem;line-height:1.7;color:var(--mute);max-width:32em;margin:4px auto 18px;opacity:.85}
+#auth .panel{max-width:460px;margin-inline:auto}
+</style>
 </head>
 <body>
 <div class="loader" role="status">
@@ -248,11 +335,12 @@ footer.foot{margin-top:30px;padding:20px 0 6px;border-top:1px solid var(--line);
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" width="84" height="84"><g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M26 10l6 6 6-6M26 54l6-6 6 6M6 26l8 2-2 8M58 38l-8-2 2-8M6 38l8-2-2-8M58 26l-8 2 2 8"/></g></svg><h1><span>Snowy</span> التدريب <small class="ver" dir="ltr">Beta 1.0.2</small></h1>
     <p class="sub">ماذا تريد أن تتعلم؟</p>
     <p class="banner" id="ann" hidden></p><p class="banner" id="stat" hidden></p><p class="banner" id="seats" hidden><span>الأماكن المتبقية هذا الأسبوع:</span> <b id="seatn"></b></p>
-    <div class="tip"><b>💡 نصيحة اليوم</b><p id="tip"></p></div>
     <div class="hero"><p>تدريب عملي على أطوار PvP في ماين كرافت: مهارات مشروحة وتمارين وتحدّيات، بأسعار رمزية وبالعربية.</p>
+      <ul class="chips"><li>🎁 حصة تجريبية</li><li>🏆 بطولة مجانية بجائزة</li></ul>
       <div class="cta"><button class="copy" type="button" onclick="document.getElementById('catgrid').scrollIntoView({behavior:'smooth'})">اختر طورك</button><a class="choose" target="_blank" rel="noopener" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9">حصة تجريبية</a></div>
       </div>
     <div class="grid" id="catgrid"></div>
+    <div class="tip"><b>💡 نصيحة اليوم</b><p id="tip"></p></div>
     <div class="panel soc" id="promo"><h3>🎁 جرّب قبل أن تشتري</h3><p id="offer" class="score" hidden></p>
       <a class="choose" id="trial" target="_blank" rel="noopener" href="https://wa.me/213655237409?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9">اطلب حصة تجريبية</a></div>
     <div class="panel soc" id="reviews" hidden><h3>⭐ آراء المتدربين</h3><div id="rlist"></div></div>
@@ -281,7 +369,6 @@ footer.foot{margin-top:30px;padding:20px 0 6px;border-top:1px solid var(--line);
       <h3>واجب لمتدرب</h3><label for="h-id">ID المتدرب</label><input id="h-id" maxlength="20" dir="ltr" placeholder="SN-"><label for="h-text">الواجب</label><input id="h-text" maxlength="300">
       <button class="copy" id="h-save" type="button">حفظ الواجب</button><p class="note" id="h-msg" aria-live="polite"></p></details>
   </section>
-  <footer class="foot">❄️ Snowy التدريب <bdi>Beta 1.0.2</bdi> · ماين كرافت PvP · Discord: <bdi>snowcraftvx</bdi></footer>
   <section id="controlpage" hidden><a class="back" href="#">→ رجوع إلى الأقسام</a>
     <div class="panel soc"><h3>🎯 تمرين التصويب</h3><p>اضغط على الأهداف بأسرع ما يمكن خلال 20 ثانية.</p>
       <p class="score" id="ascore" aria-live="polite"></p><div id="arena"><button type="button" id="target" aria-label="الهدف" hidden></button></div>
@@ -329,6 +416,7 @@ footer.foot{margin-top:30px;padding:20px 0 6px;border-top:1px solid var(--line);
       <p class="warn"><strong>تنبيه:</strong> أنا ليس لي ذنب في شحن رصيد لرقم خاطئ.</p>
     </div>
   </section>
+  <footer class="foot">❄️ Snowy التدريب <bdi>Beta 1.0.2</bdi> · ماين كرافت PvP · Discord: <bdi>snowcraftvx</bdi></footer>
 </main>
 <script src="firebase-config.js"></script>
 <script>
@@ -362,8 +450,8 @@ function scene(code,id,label){
 }
 const $ = id => document.getElementById(id);
 const CATS = [["pvp", "⚔️ PvP", "أطوار القتال", []]];
-const card = (h,n,d) => `<a class="mode" href="#${h}"><b>${n}</b><small>${d}</small></a>`;
-$("catgrid").innerHTML = CATS.map(c => card("cat-"+c[0], c[1], c[2])).join("") + card("control","🕹️ تحسين التحكم","تمارين التصويب والنقر") + card("mods","🧩 المودات","FPS والجمال والقوة") + card("week","📅 الأسبوع","الجدول والبطولة") + card("setup","🎯 أفضل الإعدادات","للاعبي PvP") + `<div class="mode soon"><b>فارمات</b><small><bdi>soon...</bdi></small></div>`;
+const card = (h,n,d) => { const m = /^(\p{Extended_Pictographic}\uFE0F?)\s*(.+)$/u.exec(n); return `<a class="mode${m ? "" : " plain"}" href="#${h}">${m ? `<i class="ic" aria-hidden="true">${m[1]}</i><b>${m[2]}</b>` : `<b>${n}</b>`}<small>${d}</small></a>`; };
+$("catgrid").innerHTML = CATS.map(c => card("cat-"+c[0], c[1], c[2])).join("") + card("control","🕹️ تحسين التحكم","تمارين التصويب والنقر") + card("mods","🧩 المودات","FPS والجمال والقوة") + card("week","📅 الأسبوع","الجدول والبطولة") + card("setup","🎯 أفضل الإعدادات","للاعبي PvP") + `<div class="mode soon"><i class="ic" aria-hidden="true">🌾</i><b>فارمات</b><small><bdi>soon...</bdi></small></div>`;
 function show(){
   const h = location.hash.slice(1), pvp = MODES.find(x => x[0] === h);
   let m = pvp, cat = pvp ? CATS[0] : CATS.find(c => "cat-" + c[0] === h);
