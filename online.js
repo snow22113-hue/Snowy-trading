@@ -58,6 +58,23 @@
     const saved = accounts(); saved["u:" + login] = {...saved["u:" + login], name:login}; put("localStorage","snowy-users",JSON.stringify(saved));
     location.hash = ""; enter(login);
 
+    // المتصلون الآن
+    const online = el("p", {className:"online", textContent:"🟢 المتصلون الآن: …"});
+    box.prepend(online);
+    const pres = db.collection("presence").doc(user.uid);
+    const beat = () => { if(!document.hidden) pres.set({at:firebase.firestore.FieldValue.serverTimestamp()}).catch(() => {}); };
+    const count = async () => {
+      try {
+        const r = await db.collection("presence").where("at", ">", firebase.firestore.Timestamp.fromMillis(Date.now() - 150000)).get();
+        online.textContent = "🟢 المتصلون الآن: " + Math.max(1, r.size);
+      } catch(e) { online.hidden = true; }
+    };
+    const seen = () => { if(!document.hidden){ beat(); count(); } };
+    beat(); setTimeout(count, 1500);
+    const t1 = setInterval(beat, 60000), t2 = setInterval(() => { if(!document.hidden) count(); }, 60000);
+    document.addEventListener("visibilitychange", seen);
+    stops.push(() => { clearInterval(t1); clearInterval(t2); document.removeEventListener("visibilitychange", seen); pres.delete().catch(() => {}); });
+
     const status = el("p", {className:"note"});
     const run = async p => { try { await p; status.textContent = "تم الحفظ"; } catch(e) { status.textContent = "تعذر تنفيذ العملية"; } };
     const section = (title, ...kids) => el("details", {className:"panel soc"}, el("summary", {textContent:title}), ...kids);
